@@ -217,3 +217,20 @@ task, keep installed files git-excluded, add an `-e EXAMPLE` flag, and split
 `conventions/` into `platforms/` + `examples/`. Updated scope items 3–5 and 8,
 out-of-scope, checks, and risks to match. Category is still unconfirmed. Nothing
 implemented.
+
+### 2026-12-05 22:26 MST — Phase 0, part 1: linked commands and agents
+
+**Prompt:**
+
+> Start Phase 0
+
+Built a scratch target with `.claude/commands` and `.claude/agents` symlinked to
+`template/.claude/` (outside the target), a copied `settings.json`, and test rules
+(always-on, `paths: **/*.cpp`, and one symlinked from outside). Ran Claude Code
+2.1.335 headless there: the session's init event listed all 10 template commands
+and the `requirements-reviewer` agent, so **linked commands and agents work**; item
+5's design stands. Rule loading is **not yet verified**: Claude Code skips
+`CLAUDE.md` and `.claude/rules` in a session scratchpad (debug log: "not loading
+... is in a session's scratchpad"), and the CLI login had expired, so no model call
+could check which rules load. Remaining: rerun the rule checks in a test repo
+outside the scratchpad, with a working login or interactively via `/context`.
