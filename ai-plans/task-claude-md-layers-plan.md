@@ -1,7 +1,7 @@
 # Task Plan: Split the target CLAUDE.md into process, platform, and project layers
 
 **Task:** TASK-002
-**Status:** Draft
+**Status:** In Review
 **Created:** 2026-12-05
 
 ## Summary
@@ -376,3 +376,24 @@ inside swe-claude). All behaved as intended.
 Completeness checks: `grep -c '{{' template/CLAUDE.md` → 0; `grep -rn '{{' platforms/`
 → 0 outside the README; `CONVENTIONS` / `conventions/` / `-c` references → only in
 TASK-001/TASK-002 history.
+
+### 2026-12-05 22:41 MST — Verification (all phases implemented)
+
+Installed three fresh targets under `/tmp/swe-claude-v` with the new script and ran
+Claude Code 2.1.335 (haiku, headless) in each:
+
+| Target | At startup | After reading a test file |
+|---|---|---|
+| `-p cpp -p cmake` | `CLAUDE.md`, `project.md`, cpp + cmake `platform.md` | + `cmake/testing.md`, `cpp/style.md`, `cpp/portability.md` |
+| `-p cpp -p autotools -e bes` | `CLAUDE.md`, BES `project.md`, cpp + autotools `platform.md` | + `autotools/testing.md`, BES `project/testing.md`, cpp style + portability |
+| `-p python` | `CLAUDE.md`, `project.md`, python `platform.md` | + `python/testing.md`, `python/style.md` |
+
+All 10 commands and `requirements-reviewer` were available. A read-only
+`/init-planning` in the Python target interviewed for `project.md`, listed exactly
+the ten choices from `python/platform.md`, and stopped for the dirty tree and branch
+name as the process rules require. The BES layering was checked by mapping every
+line of the old `conventions/bes/CLAUDE.md` (Phase 3) rather than by a diff.
+
+Plan status → In Review; TASK-002 → In Progress. **Done is for the user to set.**
+Noticed, not changed: `template/CLAUDE.md` still hard-codes `jhrg/<slug>` branch
+names, so `/init-planning` in an unrelated project suggested `jhrg/init-planning`.
