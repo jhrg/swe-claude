@@ -22,5 +22,6 @@ per-project choice, so they can be updated from swe-claude without losing edits.
   platformio/   Arduino / PlatformIO embedded C++     (use instead of cpp/)
 
 Install with:  scripts/link-swe-claude.sh -p cpp -p autotools TARGET
-(the -p option arrives in TASK-002 Phase 4; until then, copy the folder to
-TARGET/.claude/rules/<platform>/ by hand).
+or copy the folder to TARGET/.claude/rules/<platform>/ by hand. An installed
+platform is never overwritten by a re-run; to pick up changes from swe-claude,
+delete the target's copy and re-run.

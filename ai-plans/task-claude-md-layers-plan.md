@@ -357,3 +357,22 @@ Tested in `/tmp/swe-claude-p4`: dry run, real install with `-p cpp -p autotools
 with `-p python`, a target whose `.claude` links elsewhere (left alone, exit 1),
 and bad arguments (unknown platform/example, `../x`, the removed `-c`, a target
 inside swe-claude). All behaved as intended.
+
+### 2026-12-05 22:39 MST — Phase 5: /init-planning and docs
+
+- `/init-planning` now fills `.claude/rules/project.md` (placeholders, a "Platform
+  choices" subsection per installed platform from its "Choices this platform needs",
+  code layout, repo quirks, feature proposals) and says not to edit `CLAUDE.md` or
+  platform rule files; missing platforms are installed with `-p`, not written.
+- `README.md`: tree shows `template/project.md`, `platforms/`, `examples/`; new
+  "How a project's instructions are layered" table; install options rewritten for
+  `-p`/`-e`; first steps point at `project.md`.
+- Root `CLAUDE.md`: layout table, layer-placement rules (no placeholders in
+  platforms, valid `paths:` frontmatter), keep-in-step list, testing notes
+  (`/context`, and that a session scratchpad won't load rules).
+- `platforms/README` install note updated. `template/project.md`'s last placeholder
+  renamed `{{REPO QUIRKS ...}}` so no `CONVENTIONS` remains outside history.
+
+Completeness checks: `grep -c '{{' template/CLAUDE.md` → 0; `grep -rn '{{' platforms/`
+→ 0 outside the README; `CONVENTIONS` / `conventions/` / `-c` references → only in
+TASK-001/TASK-002 history.

@@ -39,5 +39,5 @@ accepted — e.g. GitHub Issues in OWNER/REPO, or "nowhere in particular" — so
      not be edited, a test layout that differs from the platform's default, commands
      that only work from a particular directory. -->
 
-{{CONVENTIONS — build and test commands, branching model, and anything a fresh
+{{REPO QUIRKS — build and test commands, branching model, and anything a fresh
 Claude session needs to stop guessing}}
