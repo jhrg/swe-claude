@@ -9,7 +9,7 @@
 Stop customizing a target repo by editing (or forking) its `CLAUDE.md`. Keep
 `template/CLAUDE.md` as a shared, never-edited *process* layer, and put the two kinds
 of customization in the target's `.claude/rules/`: a *platform* layer installed from
-`conventions/<platform>/` (C++14, CMake, Autotools, Python, Java, PlatformIO, ...),
+`platforms/<name>/` (C++14, CMake, Autotools, Python, Java, PlatformIO, ...),
 and a *project* layer in the target's own `.claude/rules/project.md` (name,
 description, repo quirks such as test layout or supporting several build tools).
 
@@ -56,7 +56,10 @@ checked 2026-12-05):
    choices** (the per-project values lifted out of the platform snippets — see 3),
    and repo quirks (test layout, multiple build tools, generated files, ...). Notes
    that path-scoped project rules go in `.claude/rules/project/*.md`.
-3. Restructure the five snippets into platform folders, each with an unconditional
+3. Split `conventions/` by layer: `platforms/` for the platform layer and
+   `examples/` for project-layer examples (`conventions/` and its README go away;
+   each new folder gets a short README). Restructure the five snippets into
+   `platforms/<name>/` folders, each with an unconditional
    `platform.md` (short essentials) plus path-scoped rule files where a section only
    matters for certain files (tests, build files):
 
@@ -72,39 +75,43 @@ checked 2026-12-05):
    into `project.md`'s platform-choices section, and the platform files refer to
    them by name ("the test framework named in project.md") so platform files carry
    no placeholders and can be refreshed from swe-claude.
-4. `conventions/bes/` — becomes an example of the project layer: `project.md`
+4. `conventions/bes/` → `examples/bes/`, an example of the project layer: `project.md`
    (BES description, architecture, BES-specific build/test essentials and error
    classes, from today's `conventions/bes/CLAUDE.md` lines 140+) plus `rules/`.
    `rules/build-autotools.md` is split: generic Autotools content goes to
-   `conventions/autotools/`, BES-specific paths stay. `rules/testing.md` stays (it
+   `platforms/autotools/`, BES-specific paths stay. `rules/testing.md` stays (it
    names BES paths). `conventions/bes/CLAUDE.md` is deleted.
 5. `scripts/link-swe-claude.sh`:
    - The target's `.claude` becomes a real directory: `commands/` and `agents/` are
      symlinked into it; `settings.json` is copied if absent.
-   - New repeatable `-p PLATFORM` copies `conventions/PLATFORM/` to
+   - New repeatable `-p PLATFORM` copies `platforms/PLATFORM/` to
      `.claude/rules/PLATFORM/`.
+   - New `-e EXAMPLE` copies `examples/EXAMPLE/rules/` to `.claude/rules/project/`
+     and `examples/EXAMPLE/project.md` to `.claude/rules/project.md` (only if the
+     target has none; otherwise report it and leave it alone).
    - `template/project.md` is copied to `.claude/rules/project.md` if absent; never
      overwritten.
    - `-c` is removed (there are no more CLAUDE.md variants). A `CLAUDE.md` link to
      any other swe-claude file is re-pointed to `template/CLAUDE.md`.
    - Migration: a `.claude` that is a symlink into swe-claude is replaced by the
      real-directory layout.
-   - Git excludes: `.claude/commands`, `.claude/agents`, and `CLAUDE.md` are always
-     excluded; whether `.claude/rules/` and `ai-docs/`/`ai-plans/` are excluded is
-     open question 3.
+   - Git excludes stay as today: everything installed is private to the user. With
+     `.claude` now a real directory, the script excludes `/.claude`, `/ai-docs`,
+     `/ai-plans`, `/CLAUDE.md`, and `/CLAUDE.md.orig` (decided 2026-12-05).
 6. `/init-planning` — fills in `.claude/rules/project.md` instead of `CLAUDE.md`'s
    placeholders, asks which platforms apply (and tells the user to run the script's
    `-p` if they aren't installed), and fills the platform choices.
 7. References to "Conventions in CLAUDE.md": `template/.claude/commands/new-feature.md:10`
    and `template/ai-docs/features/FEATURE-LOG.md:4` → `.claude/rules/project.md`.
 8. Docs: `README.md` (tree, install options, customization), root `CLAUDE.md`
-   (layout table, keep-in-step list), `conventions/README`.
+   (layout table, keep-in-step list), `platforms/README` and `examples/README`.
 
 **Out of scope:**
 
 - New platforms or new content beyond what the five snippets already say.
 - Changes to command logic other than item 6 and the references in item 7.
-- A refresh/update mode for already-installed platform rules (open question 2).
+- A refresh/update mode (`-u`) for already-installed platform rules — decided
+  2026-12-05 to do it later as its own task.
 - Windows (symlinks checked out as text).
 - Real BES requirement docs or BES's own `ai-docs/`.
 
@@ -121,7 +128,7 @@ don't work, stop and revise item 5 (copy them instead, plus a refresh option).
 
 **Phase 2 — platform layer.** Item 3, one snippet at a time. Before starting, record
 each snippet's `###` headings (31 in all, from `grep -n '^###' conventions/*.md`) and
-each placeholder (`grep -on '{{[^}]*' conventions/*.md`, 37). Check off every heading
+each placeholder (`grep -on '{{[^}]*' conventions/*.md`, 37), before the files move. Check off every heading
 as it lands in a platform file and every placeholder as it lands in `project.md`.
 
 **Phase 3 — BES example.** Item 4. Check that every line of
@@ -135,9 +142,9 @@ platform file, or is deliberately dropped (listed in the work log).
 **Completeness checks:**
 
 - `grep -c '{{' template/CLAUDE.md` → 0.
-- `grep -rn '{{' conventions/` → 0 outside `bes/` (platform files carry no placeholders).
-- `grep -rn 'CONVENTIONS\|conventions/bes/CLAUDE\|-c conventions' --exclude-dir=.git .`
-  → only history (TASK-001 plan, this plan's work log).
+- `grep -rn '{{' platforms/` → 0 (platform files carry no placeholders).
+- `grep -rn 'CONVENTIONS\|conventions/' --exclude-dir=.git .`
+  → only history (TASK-001 and TASK-002 plans, TASK-LOG).
 - The heading and placeholder checklists from Phase 2 are fully checked off.
 
 ## Verification
@@ -146,7 +153,7 @@ platform file, or is deliberately dropped (listed in the work log).
   `jhrg/re-org` layout (`.claude` symlink, `CLAUDE.md` → `conventions/bes/CLAUDE.md`),
   bad arguments — the same matrix used for the reorg.
 - Scratch installs of `-p cpp -p cmake`, `-p cpp -p autotools` plus the BES example,
-  and `-p python`: in each, start `claude`, check `/context` for `CLAUDE.md`,
+  (`-e bes`), and `-p python`: in each, start `claude`, check `/context` for `CLAUDE.md`,
   `project.md`, and the unconditional `platform.md` files; open a test file and check
   the scoped testing rule loads; run `/init-planning` far enough to see it targets
   `project.md`.
@@ -155,8 +162,8 @@ platform file, or is deliberately dropped (listed in the work log).
 
 ## Risks
 
-- **Copied platform rules drift** from swe-claude after install. Mitigated only by
-  open question 2.
+- **Copied platform rules drift** from swe-claude after install. Accepted for now; a
+  later task adds `-u`.
 - **Context size:** several unconditional platform files plus `project.md` load every
   session. Keep each `platform.md` short and push detail into scoped rules.
 - **A YAML mistake in `paths:`** silently turns a scoped rule into an always-loaded one;
@@ -168,17 +175,15 @@ platform file, or is deliberately dropped (listed in the work log).
 
 ## Open questions
 
-1. **Category** — logged as "Other — template structure"; not confirmed.
-2. **Updating installed platform rules:** they're copied, so swe-claude improvements
-   don't reach existing targets. Add a `-u` (overwrite platform folders, never
-   `project.md`) now, or later as its own task? Doesn't block Phases 0–3.
-3. **Git exclusion:** should `.claude/rules/`, `ai-docs/`, and `ai-plans/` stay in
-   the target's `.git/info/exclude` (private to you, as today) or be meant for
-   committing (shared with the target's other developers)? Blocks Phase 4.
-4. **Installing a project example like BES:** a script flag (e.g. `-e bes` copying
-   `conventions/bes/` into `.claude/rules/`), or copy by hand? Blocks Phase 4.
-5. **Naming:** keep `conventions/`, or rename to `platforms/` now that it holds
-   platform folders plus project examples? Blocks Phase 2.
+1. **Category** — logged as "Other — template structure"; not confirmed. Doesn't
+   block anything.
+
+Resolved 2026-12-05 (answers from the user):
+
+- Refresh of installed platform rules: **later, as a separate task** — not in TASK-002.
+- Git exclusion: **keep everything installed excluded** in the target, as today.
+- Installing a project example: **a script flag** (`-e EXAMPLE`).
+- Naming: **`platforms/` + `examples/`**, replacing `conventions/`.
 
 ## Work log
 
@@ -200,3 +205,15 @@ Created branch `jhrg/claude-md-layers` from `jhrg/re-org`, logged TASK-002, chec
 the Claude Code memory docs (symlinked rules outside the project lose `paths:`
 scoping, so platform rules are copied), inventoried the snippets' headings and
 placeholders, and drafted this plan. Nothing implemented.
+
+### 2026-12-05 22:23 MST — Open questions answered
+
+**Prompt:**
+
+> Answer questions first
+
+The user answered four of the five open questions: refresh (`-u`) later as its own
+task, keep installed files git-excluded, add an `-e EXAMPLE` flag, and split
+`conventions/` into `platforms/` + `examples/`. Updated scope items 3–5 and 8,
+out-of-scope, checks, and risks to match. Category is still unconfirmed. Nothing
+implemented.
