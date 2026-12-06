@@ -60,6 +60,34 @@ feature.
 
 ---
 
+## TASK-002 — Split the target CLAUDE.md into process, platform, and project layers
+
+**Category:** Other — template structure (category not confirmed with user)
+**Status:** Done
+**Created:** 2026-12-05
+**Related requirements/constraints:** None found — this repo's requirement docs are
+template placeholders; the work changes the template itself
+**Plan:** `ai-plans/task-claude-md-layers-plan.md`
+
+**Scope:** Make a target's instructions customizable two ways without editing the
+shared `template/CLAUDE.md`: a *platform* layer (language, build system, board —
+e.g. C++14, Autotools, PlatformIO) installed from `conventions/` into the target's
+`.claude/rules/`, and a *project* layer (name, description, repo quirks such as test
+layout or multiple build tools) in the target's own `.claude/rules/project.md`.
+Covers `template/CLAUDE.md`, a new `template/project.md`, restructuring the five
+`conventions/*-conventions.md` snippets into platform folders, reducing
+`conventions/bes/` to a project-layer example, `scripts/link-swe-claude.sh` (real
+`.claude` dir in the target, platform install), `/init-planning`, the two references
+to "Conventions in CLAUDE.md", and the README / root CLAUDE.md / conventions README.
+Out: new platforms, changes to command logic beyond those references, Windows.
+
+**Motivation:** Today both kinds of customization go into one `{{CONVENTIONS}}`
+placeholder in a file that, in a linked install, is shared by every project — so BES
+needed a full fork of `CLAUDE.md` that duplicates every shared section, and the BES
+`.claude/rules` files have nowhere to live.
+
+---
+
 <!-- Add new tasks via /plan-task, or by hand — keep the section format: metadata
      lines, then Scope / Motivation. Unlike a bug, a task doesn't need a symptom or
      reproduction — it needs a clear boundary of what's included and what isn't,

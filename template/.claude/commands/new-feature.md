@@ -7,7 +7,8 @@ Log a new feature: $ARGUMENTS
 
 This records a feature the project has *accepted*. Proposed features (ideas not yet
 accepted) aren't this repo's concern. They live wherever the project collects ideas
-(see Conventions in `CLAUDE.md`), and the entry's `Origin` field points back to one.
+(see "Feature proposals" in `.claude/rules/project.md`), and the entry's `Origin`
+field points back to one.
 
 ## Steps
 

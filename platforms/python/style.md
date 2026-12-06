@@ -1,47 +1,17 @@
-<!-- Paste the body below into CLAUDE.md in place of the {{CONVENTIONS}} placeholder,
-     and drop or demote this H2 so CLAUDE.md keeps a single `## Conventions` heading. -->
+---
+paths:
+  - "**/*.py"
+  - "**/*.pyi"
+---
 
-## Conventions — Python 3 (pyproject / pytest)
+# Python — language, style, portability, analysis, documentation
 
-**Stack:** Python `{{MIN PYTHON — e.g. 3.11}}`+ on Linux and macOS, packaged with
-`pyproject.toml`, tested with pytest. The minimum version is the baseline for both the
-language and the standard library; pick the oldest CPython still receiving security
-fixes that every deployment target actually has, and check before assuming. Features
-newer than the baseline are listed under **Version-gated features** below together with
-the baseline way to do the same thing. Interpreters/platforms:
-`{{INTERPRETERS & PLATFORMS — e.g. CPython 3.11–3.13 on Linux x86_64/aarch64 and macOS arm64}}`.
-Environment/dependency tool: `{{TOOL — e.g. uv, or pip + venv with pip-tools}}`.
-
-### Packaging & layout
-
-- `pyproject.toml` is the single source of project metadata and tool configuration
-  (ruff, mypy, pytest, coverage). No `setup.py`, `setup.cfg`, `requirements*.txt`
-  edited by hand, or per-tool config files when `pyproject.toml` can hold the same
-  settings.
-- The minimum version is set in **one place**, `requires-python = ">={{MIN PYTHON}}"`,
-  and every tool reads its target from there or is set to match it: ruff
-  `target-version`, mypy `python_version`. That way a linter or type checker flags
-  syntax and stdlib APIs newer than the baseline.
-- `src` layout: the package lives in `src/{{PACKAGE}}/`, tests in `tests/`. Tests run
-  against the installed package (`pip install -e .` / `uv sync`), never via
-  `sys.path` manipulation or by running from the repo root.
-- Every environment is a virtual environment. Never `pip install` into the system or
-  Homebrew Python, and never `sudo pip`.
-- Direct dependencies in `pyproject.toml` have lower bounds (and upper bounds only for
-  a known break). Exact, hashed versions for every transitive dependency live in a
-  committed lock file (`{{LOCK FILE — e.g. uv.lock, or requirements.lock from pip-compile}}`)
-  that CI installs from.
-- A runnable program is a `[project.scripts]` entry point or a `__main__.py`
-  (`python -m {{PACKAGE}}`), not a loose script that imports from `src/` by path.
-- No generated or environment files in git: `.venv/`, `__pycache__/`, `*.egg-info/`,
-  `dist/`, `build/`, `.pytest_cache/`, `.mypy_cache/`.
-
-### Language & style
+## Language & style
 
 - Type hints on every public function, method, and class attribute, and on anything
-  non-trivial internally. `{{TYPE CHECKER — e.g. mypy --strict, or pyright strict}}`
-  runs clean. `Any` and `# type: ignore[code]` (always with the specific code) only
-  with a comment saying why.
+  non-trivial internally. The type checker recorded in `project.md` runs clean. `Any`
+  and `# type: ignore[code]` (always with the specific code) only with a comment
+  saying why.
 - `@dataclass(frozen=True, slots=True)` (or `typing.NamedTuple`) for plain value
   carriers instead of dicts or tuples passed around by position. `Enum` over
   string or int constants.
@@ -90,14 +60,13 @@ Environment/dependency tool: `{{TOOL — e.g. uv, or pip + venv with pip-tools}}
   one compat module with a test for each branch. If a newer feature is truly needed,
   raising the baseline is a decision to record as an ADR.
 
-### Version-gated features
+## Version-gated features
 
-Raising the baseline is one change: bump `requires-python`, ruff `target-version`, mypy
-`python_version`, the CI interpreter matrix, and the lock file, then record an ADR.
-Nothing in a row is allowed until the baseline is at or above that row's version. After
-the baseline moves, prefer the newer form in new code; existing code is converted only
-when touched for another reason, or as a `TASK-###` (`ruff check --select UP --fix`
-does much of it mechanically).
+Raising the baseline is one change (see `packaging.md`) plus an ADR. Nothing in a row
+is allowed until the baseline is at or above that row's version. After the baseline
+moves, prefer the newer form in new code; existing code is converted only when touched
+for another reason, or as a `TASK-###` (`ruff check --select UP --fix` does much of it
+mechanically).
 
 | Need | Older way | Newer way (min. version) |
 |---|---|---|
@@ -115,9 +84,9 @@ does much of it mechanically).
 | Mark API deprecated | `warnings.warn(..., DeprecationWarning)` | `@warnings.deprecated` (3.13) |
 
 Still off-limits at any baseline: free-threaded (no-GIL) or JIT builds as an assumption,
-and any interpreter other than CPython (e.g. PyPy), unless the project lists it above.
+and any interpreter other than CPython (e.g. PyPy), unless `project.md` lists it.
 
-### Portability (Linux & macOS)
+## Portability (Linux & macOS)
 
 - Always name the encoding: `open(path, encoding="utf-8")`, `Path.read_text(encoding="utf-8")`,
   `subprocess.run(..., text=True, encoding="utf-8")`. Before Python 3.15 the default
@@ -145,58 +114,18 @@ and any interpreter other than CPython (e.g. PyPy), unless the project lists it 
 - Write `\n` explicitly in machine-readable output, and open text files for writing
   with `newline="\n"` when the exact bytes matter.
 
-### Testing
-
-- `{{TEST COMMAND — e.g. uv run pytest, or python -m pytest}}` is the single command
-  that runs every test. A test pytest doesn't collect doesn't exist; configure
-  `testpaths` and `--strict-markers` in `pyproject.toml`.
-- Unit tests live in `tests/`, use plain `assert` with pytest's introspection (not
-  `unittest.TestCase`-style `assertEqual` in new code), fixtures over setup/teardown
-  methods, and `@pytest.mark.parametrize` over loops in a test. Mocking
-  (`unittest.mock`, `monkeypatch`) is for collaborators the test can't run for real —
-  not for the code under test.
-- **Baseline tests** — where the output is a text artifact (serialized response,
-  generated metadata, CLI output) — compare actual output to a checked-in `*.baseline`
-  file under `tests/`, fail on any difference, and print a unified diff
-  (`difflib.unified_diff`). Baselines are read and written as UTF-8 with `\n` line
-  endings. They change only through one deliberate update mode that rewrites them
-  instead of comparing: `{{UPDATE MECHANISM — e.g. a --update-baselines pytest option
-  defined in conftest.py}}`. Never hand-edit a baseline. Update mode is off by default
-  and never on in CI. Review `git diff` on baseline files like source code; a baseline
-  change in a PR needs a reason.
-- Tests that need files use pytest's `tmp_path`, never a fixed path or the working
-  directory. Tests that start servers bind to port `0` and read back the port.
-- Tests are deterministic and independent: no reliance on test order, wall-clock time
-  (inject a fixed clock), network, the default locale/encoding/time zone, environment
-  variables the test didn't set (`monkeypatch.setenv`), or module-level state left over
-  from another test — so `pytest -n auto` (pytest-xdist) and random ordering are always
-  safe. Fixed seeds only.
-- New logic isn't done without a test. A bug fix isn't done without a regression test
-  that fails before the fix and passes after.
-- Coverage is measured with `coverage.py` / `pytest-cov` in CI, branch coverage on:
-  `{{COVERAGE GATE — e.g. report only, or fail_under = 85}}`. A gate is a floor, not a
-  goal; don't write tests that only execute lines.
-- CI runs the suite on every interpreter in the matrix, including the baseline version
-  — passing on the newest Python says nothing about the oldest.
-- Warnings are errors in tests (`filterwarnings = ["error"]`), with specific
-  third-party warnings ignored by name and a comment saying why. A
-  `DeprecationWarning` today is a break on the next Python release.
-
-### Static analysis & formatting
+## Static analysis & formatting
 
 - `ruff format` is the formatting source of truth — don't hand-format around it.
 - `ruff check` (rule selection committed in `pyproject.toml`, including at least `E`,
-  `F`, `I`, `B`, `UP`, `PLW1514`) and `{{TYPE CHECKER}}` run clean before a change is
+  `F`, `I`, `B`, `UP`, `PLW1514`) and the type checker run clean before a change is
   considered finished, or a new finding is suppressed with `# noqa: CODE` /
   `# type: ignore[code]` and a comment saying why. Never a bare `# noqa`.
-- Optional but recommended: run both through `pre-commit` with the hook versions
-  pinned in `.pre-commit-config.yaml`, and the same checks again in CI.
 
-### Documentation
+## Documentation
 
-- Every public module, class, function, and method gets a docstring in
-  `{{DOCSTRING STYLE — e.g. Google or NumPy style}}`: what it does, each argument and
-  the return value (don't repeat the type hints, do say what `None` means), the
-  exceptions a caller should expect, units where relevant, and thread/async-safety
-  when it isn't obvious. Ruff's `D` rules, set to that convention, enforce presence and
-  shape.
+- Every public module, class, function, and method gets a docstring in the style
+  recorded in `project.md`: what it does, each argument and the return value (don't
+  repeat the type hints, do say what `None` means), the exceptions a caller should
+  expect, units where relevant, and thread/async-safety when it isn't obvious. Ruff's
+  `D` rules, set to that convention, enforce presence and shape.

@@ -18,7 +18,8 @@ Everything a project receives lives in `template/`:
 
 ```
 template/
-  CLAUDE.md                                   # rules Claude reads every session
+  CLAUDE.md                                   # shared process rules, same in every repo
+  project.md                                  # → .claude/rules/project.md: this repo's facts
   ai-docs/
     requirements/
       functional-requirements.md              # FR-001, FR-002, ...
@@ -57,11 +58,20 @@ template/
     settings.json            # example permission scaffold — verify against current docs
 ```
 
+Two more layers are installed on request:
+
+```
+platforms/          # → .claude/rules/<platform>/ (-p): one folder per language, build
+  cpp/ cmake/       #   system, or board, each an always-on platform.md plus rules
+  autotools/        #   that load only for matching files
+  python/ java/ platformio/
+examples/           # → .claude/rules/project.md + project/ (-e): filled-in project
+  bes/              #   layers for real repos
+```
+
 The rest of this repo is not installed into a project:
 
 ```
-conventions/        # optional language snippets for CLAUDE.md's Conventions section,
-  bes/              #   and a filled-in project variant (CLAUDE.md + .claude/rules)
 scripts/
   link-swe-claude.sh  # installs template/ into an existing repo
 CLAUDE.md           # how to develop this template (not the one projects get)
@@ -105,39 +115,53 @@ get saved to `ai-docs/deep-dives/` so the same investigation doesn't happen twic
 `/plan-feature` and `/fix-bug` both hand off to it when what they need is more than a
 quick read-only look.
 
+## How a project's instructions are layered
+
+| Layer | Where it lives in the project | Comes from | Edited per project? |
+|---|---|---|---|
+| **Process** — IDs, commands, branch and work-log rules | `CLAUDE.md` | `template/CLAUDE.md` (linked) | No |
+| **Platform** — language, build system, board | `.claude/rules/<platform>/` | `platforms/<platform>/` (copied) | No; record choices in `project.md` |
+| **Project** — what this repo is, its platform choices and quirks | `.claude/rules/project.md`, `.claude/rules/project/` | `template/project.md` or `examples/<name>/` (copied) | Yes — this is the file to fill in |
+
+Rule files without `paths:` frontmatter (each `platform.md` and `project.md`) load
+every session; the rest load only when Claude reads or edits a matching file. Where a
+platform rule and `project.md` disagree, `project.md` wins.
+
 ## Using this as a template
 
 **Option A — link into an existing repo (recommended).**
 
 ```bash
-scripts/link-swe-claude.sh -n /path/to/project   # dry run
-scripts/link-swe-claude.sh /path/to/project
+scripts/link-swe-claude.sh -n -p cpp -p cmake /path/to/project   # dry run
+scripts/link-swe-claude.sh -p cpp -p cmake /path/to/project
 ```
 
-This symlinks `template/.claude` and `template/CLAUDE.md` into the project, so
-command updates in swe-claude reach every project that uses it, and copies
-`template/ai-docs/` and `template/ai-plans/`, which then belong to the project. An
-existing `CLAUDE.md` is moved to `CLAUDE.md.orig`; an existing `.claude`, `ai-docs`,
-or `ai-plans` is left alone. The installed names are added to the project's
-`.git/info/exclude`. Use `-c` to link a different CLAUDE file, e.g.
-`-c conventions/bes/CLAUDE.md`.
+This links `template/CLAUDE.md` and the commands and agents into the project, so
+updates in swe-claude reach every project that uses it, and copies everything the
+project owns: `settings.json`, `project.md`, the platforms named with `-p`
+(repeatable), and `ai-docs/` and `ai-plans/`. `-e bes` starts the project layer from
+`examples/bes/` instead of the blank `project.md`. Nothing that already exists is
+overwritten: an existing `CLAUDE.md` is moved to `CLAUDE.md.orig`, and an existing
+`project.md`, platform folder, `ai-docs`, or `ai-plans` is left alone. The installed
+names are added to the project's `.git/info/exclude`. Rule files are copied rather
+than linked because Claude Code ignores `paths:` scoping on rule files that link
+outside the project.
 
-**Option B — copy into an existing repo.** Copy the *contents* of `template/`
-(`CLAUDE.md`, `ai-docs/`, `ai-plans/`, and `.claude/`) into the repo's root. If it
-already has a `CLAUDE.md` or `.claude/settings.json`, merge rather than overwrite.
-Nothing in the template assumes a particular language or stack.
+**Option B — copy into an existing repo.** Copy `template/CLAUDE.md`,
+`template/ai-docs/`, `template/ai-plans/`, and `template/.claude/` into the repo's
+root; copy `template/project.md` to `.claude/rules/project.md`, and each platform you
+want from `platforms/` to `.claude/rules/<platform>/`. If the repo already has a
+`CLAUDE.md` or `.claude/settings.json`, merge rather than overwrite.
 
-Either way, language-specific snippets in `conventions/` (currently
-`arduino-platformio-conventions.md`, `cpp-conventions.md`,
-`cpp-conventions-autotools.md`, `java-conventions.md`, and `python-conventions.md`)
-are optional: paste the one you want into the Conventions section of `CLAUDE.md`.
-Run `/init-planning` afterward to seed the requirement docs from the existing
-codebase and an interview, rather than starting from blank tables.
+Either way, run `/init-planning` afterward. It fills in `project.md` (including each
+platform's choices) and seeds the requirement docs from the existing codebase and an
+interview, rather than starting from blank tables.
 
 ## First steps in a new project
 
-1. Fill in `{{PROJECT_NAME}}`, `{{ONE_LINE_DESCRIPTION}}`, and `{{CONVENTIONS}}` in
-   `CLAUDE.md` — or run `/init-planning` and let the interview do it.
+1. Fill in `.claude/rules/project.md` — the placeholders and each installed
+   platform's "Choices this platform needs" — or run `/init-planning` and let the
+   interview do it. Don't edit `CLAUDE.md`; it's shared.
 2. Delete the `_EXAMPLE_` rows in each `ai-docs/requirements/*.md` and
    `ai-docs/constraints/*.md` file once you've seen the format — they're there to show
    the table shape, not to be real requirements.

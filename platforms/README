@@ -1,0 +1,27 @@
+The platform layer: conventions for a language, build system, or board, installed
+into a target repo as .claude/rules/<platform>/ (copied, not linked: Claude Code
+only honors `paths:` scoping for rule files inside the project).
+
+Each folder holds:
+
+  platform.md   No `paths:` frontmatter, so it loads every session. The stack, a few
+                essentials, and "Choices this platform needs": the per-project
+                decisions (compilers, test framework, ...) that the target records
+                in .claude/rules/project.md under "Platform choices".
+  *.md          Detail with `paths:` frontmatter, loaded only when Claude reads or
+                edits a matching file (build files, sources, tests).
+
+Platform files carry no {{placeholders}}; they refer to project.md for every
+per-project choice, so they can be updated from swe-claude without losing edits.
+
+  cpp/          C++14 language, style, portability     (pair with cmake/ or autotools/)
+  cmake/        CMake build, CTest testing
+  autotools/    Autoconf/Automake/Libtool build, CppUnit + Autotest testing
+  python/       Python 3, pyproject, pytest
+  java/         Java 17 (21 opt-in), Maven or Gradle, JUnit 5
+  platformio/   Arduino / PlatformIO embedded C++     (use instead of cpp/)
+
+Install with:  scripts/link-swe-claude.sh -p cpp -p autotools TARGET
+or copy the folder to TARGET/.claude/rules/<platform>/ by hand. An installed
+platform is never overwritten by a re-run; to pick up changes from swe-claude,
+delete the target's copy and re-run.
