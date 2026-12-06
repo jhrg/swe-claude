@@ -397,3 +397,14 @@ line of the old `conventions/bes/CLAUDE.md` (Phase 3) rather than by a diff.
 Plan status → In Review; TASK-002 → In Progress. **Done is for the user to set.**
 Noticed, not changed: `template/CLAUDE.md` still hard-codes `jhrg/<slug>` branch
 names, so `/init-planning` in an unrelated project suggested `jhrg/init-planning`.
+
+### 2026-12-06 10:28 MST — Branch naming moved to the project layer
+
+User approved moving the hard-coded `jhrg/<slug>` rule out of the process layer
+(seen in verification: `/init-planning` in an unrelated repo proposed
+`jhrg/init-planning`). `template/CLAUDE.md` now defers to a new "Branch names"
+field in `.claude/rules/project.md`, and asks the user (offering to record it) when
+that field is missing or TBD. `template/project.md` gained the field;
+`examples/bes/project.md` records `jhrg/<slug>`; `/init-planning` asks for it as its
+own question (branching dropped from the "Repo quirks" prompt). No `jhrg` remains in
+`template/` or `platforms/`. Not re-run live; status unchanged (In Review).

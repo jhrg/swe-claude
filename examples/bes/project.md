@@ -22,6 +22,8 @@ Shared test helpers are in `modules/common/`.
 **Feature proposals:** TBD — where the BES collects proposed features before they're
 accepted (e.g. GitHub Issues in OPENDAP/bes) hasn't been recorded yet.
 
+**Branch names:** `jhrg/<slug>`, e.g. `jhrg/sd-debug-log`.
+
 ## Platform choices
 
 ### cpp

@@ -121,9 +121,10 @@ one all happen on that item's branch.
   uncommitted edits, stop and ask the user whether to commit, stash, or discard
   them — don't layer new work on top of an already-dirty tree.
 - **One branch per item:** before the first edit, confirm whether an existing
-  branch already covers this item or a new one is needed. Name new branches
-  `jhrg/<slug>`, matching the existing convention (e.g. `jhrg/sd-debug-log`) — a
-  short kebab-case description of the plan/task/bug, not the raw ID.
+  branch already covers this item or a new one is needed. Name new branches as
+  "Branch names" in `.claude/rules/project.md` says; the `<slug>` part is a short
+  kebab-case description of the plan/task/bug, not the raw ID. If `project.md`
+  doesn't say (or says `TBD`), ask the user for the convention and offer to record it.
 - **Always ask before creating or switching branches** and confirm the name with
   the user first, even when the tree is clean — creating/switching branches
   changes shared git state, so it's never done silently.

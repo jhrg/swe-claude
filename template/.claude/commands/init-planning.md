@@ -33,9 +33,13 @@ folded into an existing codebase.
      platform needs" (→ a subsection per platform under "Platform choices" in
      `.claude/rules/project.md`).
    - Where the code lives, and the repo's quirks: build and test commands, more than
-     one build system, tests that need services or data, generated files, branching
-     convention — whatever a fresh Claude session would otherwise have to rediscover.
+     one build system, tests that need services or data, generated files —
+     whatever a fresh Claude session would otherwise have to rediscover.
      (→ "Where the code lives" and "Repo quirks" in `.claude/rules/project.md`)
+   - How are new work branches named — a pattern and one real example, e.g.
+     `<initials>/<slug>` or `feature/<slug>`? (→ "Branch names" in
+     `.claude/rules/project.md`; the process rules in `CLAUDE.md` use it for every
+     new plan, bug, task, or feature branch.)
    - Where does the project collect proposed features before they're accepted —
      GitHub Issues (which repo?), another tracker (which one, and what does a link
      look like?), or nowhere in particular? (→ "Feature proposals" in

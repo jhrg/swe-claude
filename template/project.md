@@ -18,6 +18,10 @@ generated)}}
 accepted — e.g. GitHub Issues in OWNER/REPO, or "nowhere in particular" — so a
 `FEAT` entry's `Origin:` has a known shape}}
 
+**Branch names:** {{the pattern for new work branches, with an example — e.g.
+`<initials>/<slug>` (`ab/sd-debug-log`) or `feature/<slug>`; `<slug>` is a short
+kebab-case description of the item}}
+
 ## Platform choices
 
 <!-- One subsection per platform installed under .claude/rules/<platform>/. Each
@@ -39,5 +43,5 @@ accepted — e.g. GitHub Issues in OWNER/REPO, or "nowhere in particular" — so
      not be edited, a test layout that differs from the platform's default, commands
      that only work from a particular directory. -->
 
-{{REPO QUIRKS — build and test commands, branching model, and anything a fresh
+{{REPO QUIRKS — build and test commands, which branch PRs target, and anything a fresh
 Claude session needs to stop guessing}}
