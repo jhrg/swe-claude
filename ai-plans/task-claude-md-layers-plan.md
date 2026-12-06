@@ -337,3 +337,23 @@ isn't already in `platforms/autotools/`. Every line of the old `CLAUDE.md` after
 the shared block maps to `project.md`, the BES rules, or `platforms/cpp` /
 `platforms/autotools`; nothing was dropped. "Oldest Autoconf / Automake" is TBD (the
 old file never said). Added `examples/README`.
+
+### 2026-12-05 22:38 MST — Phase 4: install script
+
+`scripts/link-swe-claude.sh` rewritten for the layered layout: `CLAUDE.md` links
+to `template/CLAUDE.md` (a link to any other swe-claude file is re-pointed);
+`.claude` is a real directory with `commands/` and `agents/` linked, and
+`settings.json`, `rules/project.md` (from `template/project.md` or the `-e`
+example), `rules/project/` (`-e`), and `rules/<platform>/` (`-p`, repeatable)
+copied only when absent; `ai-docs`/`ai-plans` copied as before. `-c` removed.
+Platform/example names are validated before anything changes. An older-layout
+`.claude` link into swe-claude is replaced; a dry run of that migration reports
+the plan without looking through the old link. Git excludes unchanged in effect:
+`/CLAUDE.md`, `/CLAUDE.md.orig`, `/.claude`, `/ai-docs`, `/ai-plans`.
+
+Tested in `/tmp/swe-claude-p4`: dry run, real install with `-p cpp -p autotools
+-e bes`, idempotent re-run, migration from the jhrg/re-org layout (`.claude` →
+`template/.claude`, `CLAUDE.md` → `conventions/bes/CLAUDE.md`), a non-git target
+with `-p python`, a target whose `.claude` links elsewhere (left alone, exit 1),
+and bad arguments (unknown platform/example, `../x`, the removed `-c`, a target
+inside swe-claude). All behaved as intended.
