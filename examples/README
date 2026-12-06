@@ -1,0 +1,13 @@
+Project-layer examples: a filled-in project.md for a real repo, plus that repo's
+path-scoped rules. Use one as a starting point, or install it directly with
+
+  scripts/link-swe-claude.sh -p cpp -p autotools -e bes TARGET
+
+which copies EXAMPLE/project.md to TARGET/.claude/rules/project.md (only if the
+target has none) and EXAMPLE/rules/ to TARGET/.claude/rules/project/.
+
+An example holds only what is specific to its repo. Anything true of every project
+on the same platform belongs in ../platforms/ instead.
+
+  bes/   OPeNDAP BES (C++14, Autotools, CppUnit + Autotest). Use with the cpp and
+         autotools platforms.

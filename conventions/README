@@ -1,8 +1,0 @@
-Holds the BES project example until TASK-002 Phase 3 moves it to examples/bes/.
-The language and build-system snippets that used to be here are now the platform
-folders under ../platforms/.
-
-bes/
-  CLAUDE.md        Filled-in variant for the OPeNDAP BES repo (to be reduced to
-                   a project.md in Phase 3).
-  rules/           Path-scoped .claude/rules files for BES.

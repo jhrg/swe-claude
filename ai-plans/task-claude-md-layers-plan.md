@@ -319,3 +319,21 @@ Verified in `/tmp/swe-claude-p0` with all six platforms copied into
 `platform.md` files load; after reading `src/foo.cpp`, `cpp/style.md` and
 `cpp/portability.md` (brace-expansion glob) and `platformio/style.md` (`src/**`)
 load too. A line-based lint of every `paths:` block found no problems.
+
+### 2026-12-05 22:37 MST — Phase 3: BES example
+
+**Prompt:**
+
+> complete all phases
+
+Moved `conventions/bes/` to `examples/bes/` and removed `conventions/`. Replaced
+the forked `CLAUDE.md` with `examples/bes/project.md` (description, architecture,
+code layout, feature proposals TBD, platform choices for `cpp` and `autotools`, and
+repo quirks: BES/libdap error classes, raw-pointer ownership in libdap APIs, root
+`.clang-format`, and the "Goals, not yet enforced" list, which now also overrides
+the platform rules that ask for `-Wextra`/`clang-tidy`/Doxygen). Reduced
+`rules/build-autotools.md` → `rules/build.md` and `rules/testing.md` to what
+isn't already in `platforms/autotools/`. Every line of the old `CLAUDE.md` after
+the shared block maps to `project.md`, the BES rules, or `platforms/cpp` /
+`platforms/autotools`; nothing was dropped. "Oldest Autoconf / Automake" is TBD (the
+old file never said). Added `examples/README`.
