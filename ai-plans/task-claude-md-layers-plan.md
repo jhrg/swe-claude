@@ -1,7 +1,7 @@
 # Task Plan: Split the target CLAUDE.md into process, platform, and project layers
 
 **Task:** TASK-002
-**Status:** In Review
+**Status:** Done
 **Created:** 2026-12-05
 
 ## Summary
@@ -408,3 +408,8 @@ that field is missing or TBD. `template/project.md` gained the field;
 `examples/bes/project.md` records `jhrg/<slug>`; `/init-planning` asks for it as its
 own question (branching dropped from the "Repo quirks" prompt). No `jhrg` remains in
 `template/` or `platforms/`. Not re-run live; status unchanged (In Review).
+
+### 2026-12-06 10:37 MST — Marked Done
+
+User: "Mark TASK-002 Done". Plan status In Review → Done; TASK-002 in TASK-LOG
+In Progress → Done.

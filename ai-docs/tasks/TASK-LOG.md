@@ -63,7 +63,7 @@ feature.
 ## TASK-002 — Split the target CLAUDE.md into process, platform, and project layers
 
 **Category:** Other — template structure (category not confirmed with user)
-**Status:** In Progress
+**Status:** Done
 **Created:** 2026-12-05
 **Related requirements/constraints:** None found — this repo's requirement docs are
 template placeholders; the work changes the template itself
