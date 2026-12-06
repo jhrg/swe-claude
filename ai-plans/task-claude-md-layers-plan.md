@@ -257,3 +257,25 @@ three marker rules. Ran Claude Code 2.1.335 headless (haiku):
 
 Phase 0 is done; the plan's design stands: link `commands/`, `agents/`, and
 `CLAUDE.md`; copy platform and project rules into `.claude/rules/`. Next: Phase 1.
+
+### 2026-12-05 22:30 MST — Phase 1: process and project layers
+
+**Prompt:**
+
+> Start Phase 1
+
+- Item 1: `template/CLAUDE.md` has no placeholders left (`grep -c '{{'` → 0). The
+  title and intro are generic; `## Conventions` now points to
+  `.claude/rules/project.md`, `.claude/rules/project/`, and
+  `.claude/rules/<platform>/`, and says `project.md` wins over a platform rule
+  when they disagree (new rule, added so the layers have a defined precedence).
+- Item 2: new `template/project.md` with the three placeholders moved from
+  `CLAUDE.md` plus "Where the code lives", "Platform choices" (one subsection per
+  installed platform, answering that platform's "Choices this platform needs" list,
+  which Phase 2 adds to each `platform.md`), and "Repo quirks".
+- Item 7: `new-feature.md` and `FEATURE-LOG.md` now point to "Feature proposals"
+  in `.claude/rules/project.md`.
+
+Known gap until Phase 5: `/init-planning` still tells Claude to fill placeholders in
+`CLAUDE.md`. Not changed (outside item 1): `template/CLAUDE.md` still hard-codes
+the `jhrg/<slug>` branch naming, which is arguably a project choice.

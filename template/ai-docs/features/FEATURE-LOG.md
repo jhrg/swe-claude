@@ -1,8 +1,8 @@
 <!-- CONTRACT: one entry per ACCEPTED feature — a unit of new capability that groups
      the FR/NFR/UC IDs it delivers and the plan that builds it. Proposed features
      (ideas not yet accepted) do NOT live here; they live wherever this project
-     collects ideas (see Conventions in CLAUDE.md), and an entry's Origin field points
-     back to one. A FEAT is not a requirement: it never states behavior itself, it
+     collects ideas (see "Feature proposals" in .claude/rules/project.md), and an
+     entry's Origin field points back to one. A FEAT is not a requirement: it never states behavior itself, it
      cites the FR/NFR/UC rows that do. Delete the FEAT-EXAMPLE section once you've
      seen the shape. -->
 

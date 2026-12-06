@@ -2,9 +2,11 @@
      repo. It is a CONTRACT, not a log. If you're an editor here to update it, keep
      it short — it earns its place by being read every session, not by being complete. -->
 
-# CLAUDE.md — `{{PROJECT_NAME}}`
+# CLAUDE.md — requirements-driven planning
 
-**What this project is:** {{ONE_LINE_DESCRIPTION}}
+This file is the shared process every project using this template follows. It is
+the same in every repo and is not edited per project. What *this* project is, and
+how its code is built and tested, lives in `.claude/rules/` (see Conventions).
 
 This repo plans work from written requirements, not from conversation memory or
 assumption. Requirements, use cases, and constraints live in `ai-docs/`. Plans that
@@ -147,12 +149,18 @@ asked to review or tighten those docs — it reports findings and never edits.
 
 ## Conventions
 
-{{CONVENTIONS — e.g. language/stack, branching model, where code actually lives, test
-command, anything a fresh Claude session needs to stop guessing}}
+Project- and platform-specific conventions live in `.claude/rules/`, not here:
 
-**Feature proposals:** {{where proposed features are collected before they're
-accepted — e.g. GitHub Issues in OWNER/REPO, or "nowhere in particular" — so a
-`FEAT` entry's `Origin:` has a known shape}}
+- `.claude/rules/project.md` — what this project is, where proposed features are
+  collected (the shape of a `FEAT` entry's `Origin:`), the platform choices this
+  repo has made, and its quirks. `.claude/rules/project/` holds path-scoped project
+  rules.
+- `.claude/rules/<platform>/` — conventions for each language, build system, or
+  board the project uses (e.g. `cpp/`, `autotools/`, `platformio/`).
+
+Rules without `paths:` frontmatter are loaded every session, like this file; the
+rest load when you read or edit a matching file. Where a platform rule and
+`project.md` disagree, `project.md` wins — it describes this repo.
 
 ## Plan mode
 
