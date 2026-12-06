@@ -1,46 +1,11 @@
-<!-- Paste the body below into CLAUDE.md in place of the {{CONVENTIONS}} placeholder,
-     and drop or demote this H2 so CLAUDE.md keeps a single `## Conventions` heading. -->
+---
+paths:
+  - "**/*.java"
+---
 
-## Conventions — Java (Maven or Gradle / JUnit 5)
+# Java — language, style, portability, analysis, documentation
 
-**Stack:** Java 17 (LTS) on Linux and macOS, built with `{{BUILD TOOL — Maven or Gradle}}`,
-tested with JUnit 5 (Jupiter). Java 17 is the baseline for both the language and the
-standard library. The project may move to Java 21 (LTS); where a Java 21 feature is a
-clear improvement, it's listed under **Java 21 opt-in** below together with the Java 17
-way to do the same thing. Until the baseline is actually raised, write the Java 17 form.
-JDKs/platforms: `{{JDKS & PLATFORMS — e.g. Temurin 17 and 21 on Linux x86_64/aarch64 and macOS arm64}}`.
-
-### Build & layout
-
-- The Java level is set in **one place** and uses `--release`, not `-source`/`-target`:
-  - Maven: `<maven.compiler.release>17</maven.compiler.release>` in the parent POM.
-  - Gradle: `java { toolchain { languageVersion = JavaLanguageVersion.of(17) } }` plus
-    `tasks.withType(JavaCompile).configureEach { options.release = 17 }`.
-
-  `--release 17` also rejects *library* APIs newer than 17, so building on a JDK 21
-  still catches an accidental `List.getFirst()`. Don't use `-source`/`-target`; they
-  don't do that.
-- No preview features (`--enable-preview`) and no incubator modules, at either baseline.
-- The build tool is pinned and committed: the Gradle wrapper (`gradlew`,
-  `gradle/wrapper/`) or the Maven wrapper (`mvnw`, `.mvn/wrapper/`). Always invoke the
-  wrapper, never a system-installed `mvn`/`gradle`. Maven projects also run the
-  Enforcer plugin with `requireJavaVersion` and `requireMavenVersion`.
-- Every dependency and plugin has an exact version — no ranges, `+`, `LATEST`, or
-  `SNAPSHOT` of something this repo doesn't own. Versions live in one place
-  (`<dependencyManagement>`/`<pluginManagement>` or a Gradle version catalog,
-  `gradle/libs.versions.toml`).
-- Standard layout: `src/main/java`, `src/main/resources`, `src/test/java`,
-  `src/test/resources`. One top-level package root, `{{BASE PACKAGE — e.g. org.example.project}}`.
-  `build/` and `target/` are never committed.
-- Compiler warnings: `-Xlint:all` always on (minus specific categories, each with a
-  comment saying why). Move to `-Werror` once the codebase is warning-clean, as a build
-  property CI turns on. Don't silence a warning with `@SuppressWarnings` on a whole class;
-  put it on the narrowest declaration, with a comment.
-- No reaching into JDK internals: no `sun.*` / `com.sun.*` (other than the documented
-  `com.sun.net.httpserver` etc.), no `--add-opens`/`--add-exports`, no
-  `setAccessible(true)` on JDK classes. These break silently on JDK upgrades.
-
-### Language & style
+## Language & style
 
 - Immutability by default: fields are `final` unless there's a reason; collections
   returned from a public API are unmodifiable (`List.of`, `List.copyOf`,
@@ -63,8 +28,8 @@ JDKs/platforms: `{{JDKS & PLATFORMS — e.g. Temurin 17 and 21 on Linux x86_64/a
 - Null handling: public methods validate non-null parameters with
   `Objects.requireNonNull(x, "x")`. `Optional` is for return values that may be
   absent — never a field, parameter, or collection element, and never `null` itself.
-  Return empty collections, not `null`. Nullness annotations:
-  `{{NULLNESS ANNOTATIONS — e.g. JSpecify @Nullable / @NullMarked, or none}}`.
+  Return empty collections, not `null`. Use the nullness annotations recorded in
+  `project.md`, if any.
 - `equals` and `hashCode` are overridden together, or not at all (records do both).
   `compareTo` is consistent with `equals`, or the Javadoc says it isn't.
 - Exceptions:
@@ -93,20 +58,20 @@ JDKs/platforms: `{{JDKS & PLATFORMS — e.g. Temurin 17 and 21 on Linux x86_64/a
 - Off-limits: Java serialization (`Serializable`, `ObjectInputStream`) for anything
   new; `finalize()`; `Thread.stop`/`suspend`; the Security Manager (deprecated for
   removal in 17); raw types; `System.exit` outside `main`.
-- Logging through `{{LOGGING API — e.g. SLF4J, or java.lang.System.Logger}}`. Library
-  code never writes to `System.out`/`System.err` and never calls `printStackTrace()`.
-  Use parameterized messages (`log.debug("x={}", x)`), not string concatenation.
+- Logging through the logging API recorded in `project.md`. Library code never writes
+  to `System.out`/`System.err` and never calls `printStackTrace()`. Use parameterized
+  messages (`log.debug("x={}", x)`), not string concatenation.
 - APIs newer than Java 17 are off-limits at the 17 baseline (the compiler enforces this
   via `--release`; don't route around it with reflection or a multi-release JAR). If
   one is truly needed before the baseline moves, that's a decision to record as an
   ADR, not a quiet workaround.
 
-### Java 21 opt-in
+## Java 21 opt-in
 
-Raising the baseline is one change: set `release` (and the Gradle toolchain) to `21`,
-update the CI JDK matrix, and record an ADR. Nothing below is allowed until that's
-done. After it is, prefer the right-hand column in new code; existing Java 17 code is
-converted only when touched for another reason, or as a `TASK-###`.
+Raising the baseline is one change (see `build.md`) plus an ADR. Nothing below is
+allowed until that's done. After it is, prefer the right-hand column in new code;
+existing Java 17 code is converted only when touched for another reason, or as a
+`TASK-###`.
 
 | Need | Java 17 (baseline) | Java 21 option |
 |---|---|---|
@@ -122,7 +87,7 @@ converted only when touched for another reason, or as a `TASK-###`.
 Still off-limits at 21: preview features (string templates, unnamed patterns `_`,
 unnamed classes, scoped values, structured concurrency).
 
-### Portability (Linux & macOS)
+## Portability (Linux & macOS)
 
 - Always name the charset: `StandardCharsets.UTF_8` on every `String`↔`byte[]`
   conversion, `Reader`/`Writer`, `Files.readString`/`newBufferedReader`, etc. The
@@ -140,51 +105,18 @@ unnamed classes, scoped values, structured concurrency).
   platform line separator. Baseline comparisons must not depend on either.
 - Shelling out goes through `ProcessBuilder` with an argument list, never a single
   command string through `sh -c`. Don't assume GNU tools are what's on the `PATH`.
-- Native code (JNI/JNA/FFM): `{{NATIVE CODE POLICY — e.g. none}}`. If any is added,
-  each OS/arch's library is loaded through one class, exercised by a test.
+- Native code (JNI/JNA/FFM) follows the policy recorded in `project.md`. If any is
+  added, each OS/arch's library is loaded through one class, exercised by a test.
 
-### Testing
+## Static analysis & formatting
 
-- `{{TEST COMMAND — ./mvnw verify or ./gradlew check}}` is the single command that
-  builds and runs everything, including the static-analysis checks below. A test the
-  build doesn't run doesn't exist.
-- Unit tests use JUnit 5 (Jupiter) in `src/test/java`, mirroring the package of the
-  class under test. Assertions: `{{ASSERTIONS — JUnit's Assertions, or AssertJ}}`;
-  pick one and use it everywhere. Mocking (`{{MOCKING — e.g. Mockito, or none}}`) is
-  for collaborators the test can't run for real — not for value objects or the class
-  under test.
-- **Baseline tests** — where the output is a text artifact (serialized response,
-  generated metadata, CLI output) — compare actual output to a checked-in `*.baseline`
-  file under `src/test/resources`, fail on any difference, and print a unified diff.
-  Baselines are read and written as UTF-8 with `\n` line endings. They change only
-  through one deliberate update mode that rewrites them instead of comparing:
-  `{{UPDATE MECHANISM — e.g. -Dupdate.baselines=true}}`, which writes to the source
-  tree, not to `target/`/`build/`. Never hand-edit a baseline. Update mode is off by
-  default and never on in CI. Review `git diff` on baseline files like source code; a
-  baseline change in a PR needs a reason.
-- Integration tests that need real files use JUnit's `@TempDir`, never a fixed path or
-  the working directory. Tests that start servers bind to port `0` and read back the
-  port.
-- Tests are deterministic and independent: no reliance on test order
-  (`@TestMethodOrder` only with a comment saying why), wall-clock time (inject a fixed
-  `Clock`), network, default locale/charset/time zone, or shared static state — so
-  JUnit's parallel execution is always safe. Fixed seeds only.
-- New logic isn't done without a test. A bug fix isn't done without a regression test
-  that fails before the fix and passes after.
-- Coverage is measured with JaCoCo in CI: `{{COVERAGE GATE — e.g. report only, or a
-  minimum line/branch ratio}}`. A gate is a floor, not a goal; don't write tests that
-  only execute lines.
+- The formatter recorded in `project.md` is the formatting source of truth, enforced by
+  the build (`spotlessCheck`/`spotless:check`). Don't hand-format around it.
+- The analyzers recorded in `project.md` run clean as part of the build before a
+  change is considered finished, or a new finding is suppressed at the narrowest scope
+  with a comment saying why.
 
-### Static analysis & formatting
-
-- `{{FORMATTER — e.g. Spotless with google-java-format, or palantir-java-format}}` is
-  the formatting source of truth, enforced by the build (`spotlessCheck`/`spotless:check`).
-  Don't hand-format around it.
-- `{{ANALYZERS — e.g. Error Prone, SpotBugs, Checkstyle}}` runs clean as part of the
-  build before a change is considered finished, or a new finding is suppressed at the
-  narrowest scope with a comment saying why.
-
-### Documentation
+## Documentation
 
 - Every public type and public/protected method gets a Javadoc comment: what it does,
   `@param`/`@return` including whether `null` is accepted or returned, `@throws` for

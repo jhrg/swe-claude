@@ -279,3 +279,43 @@ Phase 0 is done; the plan's design stands: link `commands/`, `agents/`, and
 Known gap until Phase 5: `/init-planning` still tells Claude to fill placeholders in
 `CLAUDE.md`. Not changed (outside item 1): `template/CLAUDE.md` still hard-codes
 the `jhrg/<slug>` branch naming, which is arguably a project choice.
+
+### 2026-12-05 22:35 MST — Phase 2: platform layer
+
+**Prompt:**
+
+> Start Phase 2
+
+Created `platforms/{cpp,cmake,autotools,python,java,platformio}/`, each with an
+always-on `platform.md` (stack, essentials, "Choices this platform needs") and
+path-scoped detail files, plus `platforms/README`. Removed the five
+`conventions/*-conventions.md` snippets; `conventions/` now holds only `bes/` and
+a stub README until Phase 3.
+
+Checklists (recorded before the move):
+
+- **31 `###` headings**, all placed. Shared C++ sections (Language & style were
+  byte-identical in both C++ snippets) → `cpp/style.md`, `cpp/portability.md`;
+  CMake build/testing → `cmake/build.md`, `cmake/testing.md`; Autotools
+  build/testing → `autotools/build.md`, `autotools/testing.md`; Python packaging →
+  `python/packaging.md`, language/version-gated/portability/analysis/docs →
+  `python/style.md`, testing → `python/testing.md`; Java build → `java/build.md`,
+  language/Java 21/portability/analysis/docs → `java/style.md`, testing →
+  `java/testing.md`; PlatformIO layout → `platformio/build.md`, language/analysis/
+  docs → `platformio/style.md`, testing → `platformio/testing.md`.
+- **37 placeholders**: the 5 `{{CONVENTIONS}}` were in the old "paste me" header
+  comments and went with them; the other 32 (28 distinct choices) each appear in a
+  platform's "Choices this platform needs" list, and the detail files refer to
+  `project.md` instead. `grep -rn '{{' platforms/` → 0 outside the README.
+- BES-specific content in the Autotools snippet (`besstandalone`, `.bescmd`,
+  `modules/common/...`, `BES_DEVELOPER`, Valgrind suppression files, ...) was
+  generalized out of `platforms/autotools/`. It is already in
+  `conventions/bes/rules/` verbatim, so Phase 3 takes it from there.
+- Decision: `platformio/` stands alone (used instead of `cpp/`), because its
+  no-exceptions/no-heap rules conflict with `cpp/style.md`.
+
+Verified in `/tmp/swe-claude-p0` with all six platforms copied into
+`.claude/rules/` (Claude Code 2.1.335, haiku, headless): at startup exactly the six
+`platform.md` files load; after reading `src/foo.cpp`, `cpp/style.md` and
+`cpp/portability.md` (brace-expansion glob) and `platformio/style.md` (`src/**`)
+load too. A line-based lint of every `paths:` block found no problems.
