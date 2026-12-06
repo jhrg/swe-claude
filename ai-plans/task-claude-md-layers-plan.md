@@ -234,3 +234,26 @@ and the `requirements-reviewer` agent, so **linked commands and agents work**; i
 ... is in a session's scratchpad"), and the CLI login had expired, so no model call
 could check which rules load. Remaining: rerun the rule checks in a test repo
 outside the scratchpad, with a working login or interactively via `/context`.
+
+### 2026-12-05 22:30 MST — Phase 0, part 2: rule loading (Phase 0 complete)
+
+**Prompt:**
+
+> Use /tmp, I'll log in
+
+then, after the user signed the CLI back in:
+
+> Logged in
+
+Rebuilt the scratch target at `/tmp/swe-claude-p0` (outside the session scratchpad,
+which Claude Code refuses to load `CLAUDE.md`/rules from) with the same layout and
+three marker rules. Ran Claude Code 2.1.335 headless (haiku):
+
+- At startup: only the always-on rule's marker was in context, and the symlinked
+  `CLAUDE.md` (pointing into swe-claude) was loaded.
+- After `Read src/foo.cpp`: the `paths: **/*.cpp` rule's marker appeared too.
+- The rule symlinked from outside the target never appeared (no approval is
+  possible in a headless run), matching the docs.
+
+Phase 0 is done; the plan's design stands: link `commands/`, `agents/`, and
+`CLAUDE.md`; copy platform and project rules into `.claude/rules/`. Next: Phase 1.
