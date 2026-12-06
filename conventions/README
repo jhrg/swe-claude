@@ -1,0 +1,15 @@
+Optional material for a target repo's CLAUDE.md. None of it is installed
+automatically; the template itself is in ../template/.
+
+*-conventions.md   Snippets for a language or build system. Paste the one you
+                   want into the Conventions section of the target's CLAUDE.md.
+
+bes/               A filled-in variant for the OPeNDAP BES repo:
+  CLAUDE.md        Use in place of template/CLAUDE.md, e.g.
+                     scripts/link-swe-claude.sh -c conventions/bes/CLAUDE.md TARGET
+                   Its shared sections duplicate template/CLAUDE.md; keep them
+                   in step.
+  rules/           Path-scoped .claude/rules files for BES. They belong in the
+                   target's .claude/rules/. A copy install can take them; a
+                   linked install can't yet, because its .claude is shared
+                   with every project (don't add them to template/.claude).

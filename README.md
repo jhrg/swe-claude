@@ -1,10 +1,5 @@
 # swe-claude
 
-NB: The branch jhrg/development is intended to use the tools in the repo to 
-maintain and extend it. Merge work done there to main and then _delete the 
-TASK-, BUG-, and new files in ai-pans and ai-docs_ unless they are actually
-intended for the template.
-
 A Claude Code project template for **requirements-driven planning**: write your
 functional requirements, non-functional requirements, use cases, and implementation
 constraints as plain markdown with stable IDs, and have Claude produce implementation
@@ -19,44 +14,58 @@ the system should do, and will the plan say which requirement each step satisfie
 
 ## What you get
 
+Everything a project receives lives in `template/`:
+
 ```
-CLAUDE.md                                   # rules Claude reads every session
-ai-docs/
-  requirements/
-    functional-requirements.md              # FR-001, FR-002, ...
-    non-functional-requirements.md          # NFR-001, ...
-    use-cases.md                             # UC-001, ...
-  constraints/
-    implementation-constraints.md            # IC-001, ... — hard boundaries
-  decisions/
-    DECISIONS.md                             # ADR-001, ... — why, not what
-  bugs/
-    BUG-LOG.md                               # BUG-001, ... — report → root cause → fix
-  tasks/
-    TASK-LOG.md                              # TASK-001, ... — scoped maintenance/engineering work
-  features/
-    FEATURE-LOG.md                           # FEAT-001, ... — accepted features, Planned → Done
-  deep-dives/
-    README.md                                # convention note; one file per investigation
-ai-plans/
-  _template-plan.md                          # shape every generated feature plan follows
-  _template-bugfix.md                        # shape every generated bugfix plan follows
-  _template-task.md                          # shape every generated task plan follows
-.claude/
-  commands/
-    init-planning.md      # /init-planning   — first-time interview & doc seeding
-    new-feature.md           # /new-feature     — log an accepted feature as FEAT-###
-    plan-feature.md        # /plan-feature    — requirements → phased plan
-    features.md              # /features        — feature board; change a feature's status
-    fix-bug.md              # /fix-bug         — log a bug, find root cause, plan the fix
-    deep-dive.md             # /deep-dive       — read-only code investigation, saved findings
-    new-requirement.md     # /new-requirement — add an FR/NFR/UC/IC by interview
-    plan-task.md             # /plan-task       — log a maintenance/engineering task, draft a plan
-    trace.md                # /trace           — find every reference to an ID
-    audit-plan.md           # /audit-plan      — check a plan's citations, report only
-  agents/
-    requirements-reviewer.md  # subagent that reviews docs for vague/untestable language
-  settings.json            # example permission scaffold — verify against current docs
+template/
+  CLAUDE.md                                   # rules Claude reads every session
+  ai-docs/
+    requirements/
+      functional-requirements.md              # FR-001, FR-002, ...
+      non-functional-requirements.md          # NFR-001, ...
+      use-cases.md                             # UC-001, ...
+    constraints/
+      implementation-constraints.md            # IC-001, ... — hard boundaries
+    decisions/
+      DECISIONS.md                             # ADR-001, ... — why, not what
+    bugs/
+      BUG-LOG.md                               # BUG-001, ... — report → root cause → fix
+    tasks/
+      TASK-LOG.md                              # TASK-001, ... — scoped maintenance/engineering work
+    features/
+      FEATURE-LOG.md                           # FEAT-001, ... — accepted features, Planned → Done
+    deep-dives/
+      README.md                                # convention note; one file per investigation
+  ai-plans/
+    _template-plan.md                          # shape every generated feature plan follows
+    _template-bugfix.md                        # shape every generated bugfix plan follows
+    _template-task.md                          # shape every generated task plan follows
+  .claude/
+    commands/
+      init-planning.md      # /init-planning   — first-time interview & doc seeding
+      new-feature.md           # /new-feature     — log an accepted feature as FEAT-###
+      plan-feature.md        # /plan-feature    — requirements → phased plan
+      features.md              # /features        — feature board; change a feature's status
+      fix-bug.md              # /fix-bug         — log a bug, find root cause, plan the fix
+      deep-dive.md             # /deep-dive       — read-only code investigation, saved findings
+      new-requirement.md     # /new-requirement — add an FR/NFR/UC/IC by interview
+      plan-task.md             # /plan-task       — log a maintenance/engineering task, draft a plan
+      trace.md                # /trace           — find every reference to an ID
+      audit-plan.md           # /audit-plan      — check a plan's citations, report only
+    agents/
+      requirements-reviewer.md  # subagent that reviews docs for vague/untestable language
+    settings.json            # example permission scaffold — verify against current docs
+```
+
+The rest of this repo is not installed into a project:
+
+```
+conventions/        # optional language snippets for CLAUDE.md's Conventions section,
+  bes/              #   and a filled-in project variant (CLAUDE.md + .claude/rules)
+scripts/
+  link-swe-claude.sh  # installs template/ into an existing repo
+CLAUDE.md           # how to develop this template (not the one projects get)
+ai-docs/, ai-plans/ # this repo's own requirements, task logs, and plans
 ```
 
 Every requirement, use case, and constraint gets a stable ID (`FR-001`, `NFR-014`,
@@ -98,20 +107,32 @@ quick read-only look.
 
 ## Using this as a template
 
-**Option A — GitHub template repository.** Push this to GitHub, then in
-**Settings → General**, check **"Template repository."** After that, **Use this
-template** on the repo page (or `gh repo create my-project --template
-<you>/claude-swe-planning-template`) gives you a fresh copy with its own history for
-every new project.
+**Option A — link into an existing repo (recommended).**
 
-**Option B — copy into an existing repo.** Copy `CLAUDE.md`, `ai-docs/`, `ai-plans/`, and
-`.claude/` into a repo you already have (if it already has a `CLAUDE.md` or
-`.claude/settings.json`, merge rather than overwrite). Nothing in the core template
-assumes a particular language or stack — the `.claude/` folder and `ai-docs/` folder are
-additive. Language-specific snippets (currently `arduino-platformio-conventions.md`,
-`cpp-conventions.md`, `java-conventions.md`, and `python-conventions.md`) are optional: paste the one you want into the Conventions section of `CLAUDE.md`. Run `/init-planning`
-afterward to seed the requirement docs from the existing codebase and an interview,
-rather than starting from blank tables.
+```bash
+scripts/link-swe-claude.sh -n /path/to/project   # dry run
+scripts/link-swe-claude.sh /path/to/project
+```
+
+This symlinks `template/.claude` and `template/CLAUDE.md` into the project, so
+command updates in swe-claude reach every project that uses it, and copies
+`template/ai-docs/` and `template/ai-plans/`, which then belong to the project. An
+existing `CLAUDE.md` is moved to `CLAUDE.md.orig`; an existing `.claude`, `ai-docs`,
+or `ai-plans` is left alone. The installed names are added to the project's
+`.git/info/exclude`. Use `-c` to link a different CLAUDE file, e.g.
+`-c conventions/bes/CLAUDE.md`.
+
+**Option B — copy into an existing repo.** Copy the *contents* of `template/`
+(`CLAUDE.md`, `ai-docs/`, `ai-plans/`, and `.claude/`) into the repo's root. If it
+already has a `CLAUDE.md` or `.claude/settings.json`, merge rather than overwrite.
+Nothing in the template assumes a particular language or stack.
+
+Either way, language-specific snippets in `conventions/` (currently
+`arduino-platformio-conventions.md`, `cpp-conventions.md`,
+`cpp-conventions-autotools.md`, `java-conventions.md`, and `python-conventions.md`)
+are optional: paste the one you want into the Conventions section of `CLAUDE.md`.
+Run `/init-planning` afterward to seed the requirement docs from the existing
+codebase and an interview, rather than starting from blank tables.
 
 ## First steps in a new project
 
