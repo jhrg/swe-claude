@@ -88,6 +88,36 @@ needed a full fork of `CLAUDE.md` that duplicates every shared section, and the 
 
 ---
 
+## TASK-003 — Optional GitHub Issues integration for BUG and FEAT entries (first version)
+
+**Category:** Other — template tooling
+**Status:** Plan Ready
+**Created:** 2026-12-08
+**Related requirements/constraints:** None found — this repo's requirement docs are
+template placeholders; the work changes the template itself. Builds on TASK-001's
+GitHub step in `/features`.
+**Plan:** `ai-plans/task-github-issues-plan.md`
+
+**Scope:** An opt-in "Issue tracker" setting in `template/project.md` that replaces
+"Feature proposals", asked for by `/init-planning`. Importing a GitHub issue into a
+new BUG or FEAT entry (`/fix-bug #N`, `/new-feature #N`) via `gh issue view`, with a
+`GitHub: owner/repo#N` field on the entry. Opt-in outbound mirroring when a BUG or
+FEAT entry is created (`gh issue create`, title `[BUG-007] …`, confirmed each time).
+A process rule that PR bodies carry `Refs <ID>` and `Refs #N`, never `Fixes`. One-way status
+sync: the repo log stays the source of truth, and a terminal status offers to comment
+on and close the linked issue. Touches `template/project.md`, `/init-planning`,
+`/fix-bug`, `/new-feature`, `/features`, `template/CLAUDE.md`, the BUG and FEAT log
+blanks, `template/.claude/settings.json`, `examples/bes/project.md`, and `README.md`.
+Out: TASK mirroring or importing, GitHub Projects, labels and assignees, two-way
+sync, trackers other than GitHub, and this repo's own `ai-docs/`.
+
+**Motivation:** Outside reporters and many teams work in GitHub Issues, but the
+template's traceability (`/trace`, `/audit-plan`, FR citations) depends on the logs
+living in the repo. Linking the two lets issues be the public front door without
+moving the source of truth out of the repo.
+
+---
+
 <!-- Add new tasks via /plan-task, or by hand — keep the section format: metadata
      lines, then Scope / Motivation. Unlike a bug, a task doesn't need a symptom or
      reproduction — it needs a clear boundary of what's included and what isn't,
