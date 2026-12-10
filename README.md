@@ -105,8 +105,16 @@ plans it. `/features` shows the board and moves a feature through `In Progress` 
 `Done` (or `Won't Do` / `Superseded`). On `Done`, it marks the feature's FRs
 `Implemented`. Proposed features, meaning ideas not yet accepted, deliberately stay
 outside the repo in whatever tracker the project uses. A `FEAT` entry's `Origin:`
-links back to one, and if that's a GitHub issue, `/features` offers to comment on it
-or close it.
+links back to one.
+
+**GitHub Issues linking is optional and one-way.** If "Issue tracker" in a project's
+`.claude/rules/project.md` is `github OWNER/REPO`, `/fix-bug #N` and
+`/new-feature #N` import an issue into a new `BUG` or `FEAT` entry, and new entries
+can be mirrored out as `[BUG-007] …` issues. The entry records the link as
+`GitHub: owner/repo#N`. The repo log stays the source of truth: PRs say `Refs #N`,
+never `Fixes`, and an issue is closed only when its entry reaches a final status and
+the user agrees. Every GitHub write is confirmed. `TASK` entries and GitHub Projects
+aren't linked.
 
 **`/deep-dive` is a standalone, read-only investigation command** for understanding
 existing code — onboarding to an unfamiliar module, answering "how does X work,"

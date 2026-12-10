@@ -91,7 +91,7 @@ needed a full fork of `CLAUDE.md` that duplicates every shared section, and the 
 ## TASK-003 — Optional GitHub Issues integration for BUG and FEAT entries (first version)
 
 **Category:** Other — template tooling
-**Status:** Plan Ready
+**Status:** In Progress
 **Created:** 2026-12-08
 **Related requirements/constraints:** None found — this repo's requirement docs are
 template placeholders; the work changes the template itself. Builds on TASK-001's

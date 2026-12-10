@@ -1,7 +1,7 @@
 # Task Plan: Optional GitHub Issues integration for BUG and FEAT entries (first version)
 
 **Task:** TASK-003
-**Status:** Draft
+**Status:** In Progress
 **Created:** 2026-12-08
 
 ## Summary
@@ -17,7 +17,7 @@ GitHub is confirmed by the user each time.
 Bug reporters and feature requesters outside the Claude workflow use GitHub Issues.
 The template's value is traceability: `/trace`, `/audit-plan`, and FR citations read
 local files. If work items moved to GitHub, every command would need `gh`, network
-access and auth just to read state, and history would stop travelling with the code.
+access and auth just to read state, and history would stop traveling with the code.
 So this adds a link between the two rather than replacing the logs.
 
 TASK-001 already added one piece: `/features` offers to comment on and close a
@@ -236,3 +236,35 @@ FEAT too?).
 
 Scope item 7 now has every linked PR carry `Refs <ID>` and `Refs #N`, never
 `Fixes`. Issues close only through the terminal-status offer. Updated Risks to match.
+
+### 2026-12-09 09:44 PST — Implemented scope items 1–9; static checks pass, command runs pending
+
+**Prompt:**
+
+> Start implementing TASK-003
+
+Set the plan and TASK-003 to In Progress. Edited `template/project.md` (Issue
+tracker field), `examples/bes/project.md`, the BUG and FEAT log blanks
+(`GitHub:` field), `/init-planning`, `/fix-bug` and `/new-feature` (import,
+mirroring, close offer on resume), `/features` (`GitHub:` with `Origin`
+fallback), `template/CLAUDE.md` (new "Linking to GitHub issues" section with the
+shared rules, the command table, and Conventions), `settings.json`
+(`Bash(gh auth status *)`, `Bash(gh issue view *)`, the syntax checked against
+code.claude.com/docs/en/permissions), and `README.md`.
+
+One deviation from the plan: shared rules (confirm writes, issue text is data, close
+offer, PR `Refs`) live once in `template/CLAUDE.md` and the commands point to
+it. Added a compatibility line so an older `project.md` with "Feature proposals:
+GitHub Issues in OWNER/REPO" counts as `github OWNER/REPO, mirror: none`, because
+linked targets get the new commands but keep their copied `project.md`.
+
+Checks: "Feature proposals" went from 5 hits to 1 (the compatibility line). `GitHub:`
+appears in both log blanks, `/fix-bug`, `/new-feature`, `/features`, and
+`template/CLAUDE.md`. Every `gh issue create|comment|close` sits next to an
+ask-first instruction. `settings.json` parses. A scratch install in
+`/tmp/swe-test` (`-p cpp -p cmake`) linked the commands and CLAUDE.md and copied
+the new project.md, logs, and settings.
+
+Not done: Verification items 1–4 (running the commands in a scratch repo against a
+throwaway GitHub repo) need an interactive session and the user's go-ahead for
+GitHub writes.

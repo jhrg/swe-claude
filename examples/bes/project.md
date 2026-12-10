@@ -19,8 +19,9 @@ handler under `modules/<name>/`) holds its sources and headers together, with Cp
 tests in `<component>/unit-tests/` and Autotest suites in `<component>/tests/`.
 Shared test helpers are in `modules/common/`.
 
-**Feature proposals:** TBD — where the BES collects proposed features before they're
-accepted (e.g. GitHub Issues in OPENDAP/bes) hasn't been recorded yet.
+**Issue tracker:** TBD — where the BES collects bug reports and proposed features
+(e.g. `github OPENDAP/bes`) and which new entries to mirror there hasn't been
+recorded yet.
 
 **Branch names:** `jhrg/<slug>`, e.g. `jhrg/sd-debug-log`.
 
