@@ -12,6 +12,11 @@ at step 4 and moves to `Investigating` at step 5; an entry logged by hand starts
 too). **Only the user sets a bug to `Fixed`** — that's a claim about verified
 deployed behavior, not something to self-report from having written a fix plan.
 
+An entry may carry `GitHub: owner/repo#N` linking it to a GitHub issue (imported with
+`/fix-bug #N`, or mirrored out when the bug is logged). The log stays the source of
+truth: PRs say `Refs #N`, and the issue is closed only when a terminal status is set
+here and the user agrees.
+
 ---
 
 ## BUG-EXAMPLE — Password reset link accepted after expiry
@@ -23,6 +28,7 @@ deployed behavior, not something to self-report from having written a fix plan.
 **Reported:** YYYY-MM-DD
 **Related requirements:** FR-EXAMPLE, UC-EXAMPLE (violates the "time-limited" part of both)
 **Fix plan:** `ai-plans/bugfix-reset-link-expiry-plan.md`
+**GitHub:** OWNER/REPO#57 *(optional — omit the line when the bug has no linked issue)*
 
 **Reproduction steps:**
 1. Request a password reset

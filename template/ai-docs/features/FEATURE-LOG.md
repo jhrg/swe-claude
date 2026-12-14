@@ -1,8 +1,10 @@
 <!-- CONTRACT: one entry per ACCEPTED feature — a unit of new capability that groups
      the FR/NFR/UC IDs it delivers and the plan that builds it. Proposed features
      (ideas not yet accepted) do NOT live here; they live wherever this project
-     collects ideas (see "Feature proposals" in .claude/rules/project.md), and an
-     entry's Origin field points back to one. A FEAT is not a requirement: it never states behavior itself, it
+     collects ideas (see "Issue tracker" in .claude/rules/project.md), and an
+     entry's Origin field points back to one. The optional GitHub field
+     (owner/repo#N) links the entry to a GitHub issue; the log stays the source of
+     truth. A FEAT is not a requirement: it never states behavior itself, it
      cites the FR/NFR/UC rows that do. Delete the FEAT-EXAMPLE section once you've
      seen the shape. -->
 
@@ -31,6 +33,7 @@ the plan document.
 **Constraints:** None found
 **Plan:** `ai-plans/password-reset-plan.md`
 **Origin:** https://github.com/OWNER/REPO/issues/42
+**GitHub:** OWNER/REPO#42
 
 **Summary:** Users who forget their password can reset it through a time-limited
 link sent to their registered email address.
