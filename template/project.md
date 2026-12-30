@@ -14,9 +14,11 @@
 `modules/` plugins — and anything that looks like code but isn't ours (vendored,
 generated)}}
 
-**Feature proposals:** {{where proposed features are collected before they're
-accepted — e.g. GitHub Issues in OWNER/REPO, or "nowhere in particular" — so a
-`FEAT` entry's `Origin:` has a known shape}}
+**Issue tracker:** {{where bug reports and proposed features are collected — one
+of: `none`; `github OWNER/REPO, mirror: BUG, FEAT` (the mirror list names which new
+entries the commands offer to copy out as GitHub issues: `BUG, FEAT`, one of them,
+or `none` for import only); or another tracker's name and what a link to it looks
+like (recorded as a FEAT's `Origin:` only, with no integration)}}
 
 **Branch names:** {{the pattern for new work branches, with an example — e.g.
 `<initials>/<slug>` (`ab/sd-debug-log`) or `feature/<slug>`; `<slug>` is a short

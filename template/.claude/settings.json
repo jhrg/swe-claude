@@ -14,7 +14,9 @@
       "Bash(mv ai-docs/*)",
       "Bash(mv ai-plans/*)",
       "Bash(cp ai-docs/*)",
-      "Bash(cp ai-plans/*)"
+      "Bash(cp ai-plans/*)",
+      "Bash(gh auth status *)",
+      "Bash(gh issue view *)"
     ]
   }
 }

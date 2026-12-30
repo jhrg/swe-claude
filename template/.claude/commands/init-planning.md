@@ -40,12 +40,21 @@ folded into an existing codebase.
      `<initials>/<slug>` or `feature/<slug>`? (→ "Branch names" in
      `.claude/rules/project.md`; the process rules in `CLAUDE.md` use it for every
      new plan, bug, task, or feature branch.)
-   - Where does the project collect proposed features before they're accepted —
-     GitHub Issues (which repo?), another tracker (which one, and what does a link
-     look like?), or nowhere in particular? (→ "Feature proposals" in
+   - Where does the project collect bug reports and proposed features: GitHub
+     Issues (which `OWNER/REPO`?), another tracker (which one, and what does a link
+     look like?), or nowhere in particular? (→ "Issue tracker" in
      `.claude/rules/project.md`, so `/new-feature` knows what an `Origin:` value
-     looks like. If the answer is "nowhere", record that too; `Origin:` will usually
+     looks like. If the answer is "nowhere", record `none`; `Origin:` will usually
      be `TBD`.)
+     - **If GitHub:** ask which new entries `/fix-bug` and `/new-feature` should
+       *offer* to copy out as GitHub issues: `BUG, FEAT` (default), only one, or
+       `none` (import issues only, never create them). Each copy is still confirmed
+       when it happens. If `gh auth status` succeeds, check the repo exists with
+       `gh repo view OWNER/REPO`. If `gh` is missing or not logged in, record what
+       the user said and note in the report that `gh` needs setting up. Record it as
+       `github OWNER/REPO, mirror: BUG, FEAT`.
+     - **Another tracker:** record its name and link shape. The commands only use
+       it for `Origin:` and never call it.
 
    **Do not guess these from the code.** A codebase can suggest candidates worth
    asking about, but the requirement doc should reflect what the user confirms, not

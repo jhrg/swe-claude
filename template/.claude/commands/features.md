@@ -11,7 +11,8 @@ Read `ai-docs/features/FEATURE-LOG.md` in full first. Skip `FEAT-EXAMPLE`.
 
 Print the features grouped by status, in this order: `In Progress`, `Planned`,
 `Done`, `Won't Do`, `Superseded`. Omit empty groups. For each entry show the ID,
-title, requirement IDs, plan (or `None yet`), and Origin. After the board, list
+title, requirement IDs, plan (or `None yet`), Origin, and the `GitHub:` link if it
+has one. Don't call `gh` to show the board. After the board, list
 anything that looks stale, without changing it:
 
 - a `Planned` or `In Progress` feature with `Plan: None yet`;
@@ -50,13 +51,18 @@ If there are no real entries, say so and suggest `/new-feature`. Change nothing.
    Change only the `Status` cell of those rows. Leave NFR and UC statuses alone.
    Report each FR you changed, and each you skipped and why.
 
-5. **GitHub, optional.** If the entry's `Origin` is a GitHub issue URL
-   (`https://github.com/<owner>/<repo>/issues/<n>`) and `gh auth status` succeeds,
-   *offer* to post a comment on the issue with the new status and, for `Done`,
-   `Won't Do`, or `Superseded`, to close it. Ask each time; this is visible to other
-   people. Run `gh issue comment` / `gh issue close` only after the user agrees. If
-   `gh` is missing or not logged in, or `Origin` isn't a GitHub issue, skip this step
-   without comment.
+5. **GitHub, optional.** Find the entry's linked issue: its `GitHub: owner/repo#N`
+   line, or, for an entry logged before that field existed, an `Origin` that is a
+   GitHub issue URL (`https://github.com/<owner>/<repo>/issues/<n>`). If there is
+   one and `gh auth status` succeeds:
+   - for `Done`, `Won't Do`, or `Superseded`, make the close offer from "Linking to
+     GitHub issues" in `CLAUDE.md`;
+   - for `In Progress` or `Planned`, *offer* to comment with the new status.
+
+   Ask each time; this is visible to other people. Run `gh issue comment` /
+   `gh issue close` only after the user agrees. If there's no linked issue, skip
+   this step without comment. If `gh` is missing or not logged in, say in one line
+   that the GitHub step was skipped.
 
 6. **Report back:** the old and new status, the FR changes from step 4, and any
    GitHub action taken.
