@@ -30,6 +30,7 @@ silently.
 | `ai-docs/features/FEATURE-LOG.md` | Accepted features, `Planned` through `Done`, each grouping its FR/NFR/UC IDs and plan — `FEAT-###` |
 | `ai-docs/deep-dives/` | Persisted findings from code investigations, one file per question |
 | `ai-plans/` | Output: one plan file per feature or bug fix, each citing the IDs above |
+| `retired/` | Ignore files here |
 
 Read the requirement and constraint docs **in full** before drafting or revising a
 plan — don't rely on what they said earlier in the session, they may have changed.
