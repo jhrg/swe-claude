@@ -279,3 +279,12 @@ The user reported that Verification items 1–4 are complete (run by the user in
 scratch target against a throwaway GitHub repo). Set this plan and TASK-003 to
 Done. Nothing left for this first version; the out-of-scope items (Projects v2,
 two-way sync, bulk import) remain for later work.
+
+### 2026-12-29 19:28 MST — Correction: verification used real repos
+
+**Prompt:**
+
+> I used two real repos. push and open a PR
+
+Correction to the previous entry: the user ran Verification items 1–4 against two
+real GitHub repos, not a throwaway repo.
