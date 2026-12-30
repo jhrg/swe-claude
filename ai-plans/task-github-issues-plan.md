@@ -1,7 +1,7 @@
 # Task Plan: Optional GitHub Issues integration for BUG and FEAT entries (first version)
 
 **Task:** TASK-003
-**Status:** In Progress
+**Status:** Done
 **Created:** 2026-12-08
 
 ## Summary
@@ -268,3 +268,14 @@ the new project.md, logs, and settings.
 Not done: Verification items 1–4 (running the commands in a scratch repo against a
 throwaway GitHub repo) need an interactive session and the user's go-ahead for
 GitHub writes.
+
+### 2026-12-29 19:27 MST — Verification complete; marked Done
+
+**Prompt:**
+
+> Regarding @ai-plans/task-github-issues-plan.md verification is complete.
+
+The user reported that Verification items 1–4 are complete (run by the user in a
+scratch target against a throwaway GitHub repo). Set this plan and TASK-003 to
+Done. Nothing left for this first version; the out-of-scope items (Projects v2,
+two-way sync, bulk import) remain for later work.
