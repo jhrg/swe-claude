@@ -310,3 +310,30 @@ Static checks re-run against the current layout:
 
 Plan set to `In Review`. TASK-001 stays `In Progress` until the user marks it
 `Done`, which may follow a real interactive run.
+
+### 2026-12-30 19:40 MST — Interactive run found a gap; added a pre-Done check
+
+**Prompt:**
+
+> yes, add the pre-check to features.md
+
+The user's interactive run in `/tmp/swe-feat-test` didn't complete steps 5 or 7:
+- At step 5, the plan was drafted but never written.
+- At step 7, FEAT-002 was never logged.
+- At step 3, the FRs stayed `Proposed`.
+
+`/features FEAT-001 Done` then behaved correctly for that state. It flagged the
+missing plan and the unconfirmed FRs only after making the change, and the
+command text doesn't ask for that check. The shared-FR rule is still untested
+interactively.
+
+Changes:
+- **`features.md`:** a new step 3 that runs only for `Done`, before anything is
+  written. If `Plan:` is `None yet` or its path is missing, or a cited FR is still
+  `Proposed`, it lists each problem and asks. A no changes nothing; a yes repeats
+  the list in the report. Later steps are renumbered 4–7.
+- **`template/CLAUDE.md`:** one clause in the `FEAT` paragraph. `README.md`'s
+  summary needs no change.
+
+Next: a clean reinstall and an interactive rerun of steps 3–9, with `Approved` FRs,
+the plan file confirmed written, and FEAT-002 confirmed logged before `Done`.

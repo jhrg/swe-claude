@@ -34,11 +34,21 @@ If there are no real entries, say so and suggest `/new-feature`. Change nothing.
    finished. It's the user's claim about verified, shipped work. If this command
    was run with no explicit status, show the board instead.
 
-3. **Update the entry.** Change its `Status:` line and append a line to its
+3. **Before `Done`, check what backs it.** Only for a change to `Done`, and before
+   writing anything, look for:
+   - `Plan: None yet`, or a `Plan:` path that doesn't exist;
+   - a cited FR whose `Status` is `Proposed`, meaning never confirmed.
+
+   If you find either, list each problem and ask whether to go ahead. On a no, change
+   nothing. On a yes, continue, and repeat the list in the report so it's on record.
+   This doesn't replace the user's word on `Done`. It makes sure they decide with
+   these gaps in view.
+
+4. **Update the entry.** Change its `Status:` line and append a line to its
    `Status history`: `<date> — <old> → <new>`, using today's date from
    `date +%F` (never guess it). Don't touch other entries or other fields.
 
-4. **On `Done`, mark the cited FRs `Implemented`** in
+5. **On `Done`, mark the cited FRs `Implemented`** in
    `ai-docs/requirements/functional-requirements.md`. For each `FR-###` in the
    entry's `Requirements:` field:
    - Already `Implemented`: leave it.
@@ -51,7 +61,7 @@ If there are no real entries, say so and suggest `/new-feature`. Change nothing.
    Change only the `Status` cell of those rows. Leave NFR and UC statuses alone.
    Report each FR you changed, and each you skipped and why.
 
-5. **GitHub, optional.** Find the entry's linked issue: its `GitHub: owner/repo#N`
+6. **GitHub, optional.** Find the entry's linked issue: its `GitHub: owner/repo#N`
    line, or, for an entry logged before that field existed, an `Origin` that is a
    GitHub issue URL (`https://github.com/<owner>/<repo>/issues/<n>`). If there is
    one and `gh auth status` succeeds:
@@ -64,5 +74,5 @@ If there are no real entries, say so and suggest `/new-feature`. Change nothing.
    this step without comment. If `gh` is missing or not logged in, say in one line
    that the GitHub step was skipped.
 
-6. **Report back:** the old and new status, the FR changes from step 4, and any
-   GitHub action taken.
+7. **Report back:** the old and new status, any gaps the user accepted in step 3,
+   the FR changes from step 5, and any GitHub action taken.
