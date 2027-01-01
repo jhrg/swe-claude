@@ -39,7 +39,7 @@ the last quarter that tests would have caught before merge.
 ## TASK-001 — Add feature lifecycle tracking (`FEAT-###` log) to the template
 
 **Category:** Other — template tooling (category not confirmed with user)
-**Status:** In Progress
+**Status:** Done
 **Created:** 2026-11-08
 **Related requirements/constraints:** None found — this repo's requirement docs are
 template placeholders; the work changes the template itself

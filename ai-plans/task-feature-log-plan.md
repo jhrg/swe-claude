@@ -1,7 +1,7 @@
 # Task Plan: Add feature lifecycle tracking (`FEAT-###` log) to the template
 
 **Task:** TASK-001
-**Status:** In Review
+**Status:** Done
 **Created:** 2026-11-08
 
 ## Summary
@@ -355,3 +355,12 @@ file being written, and the read-only reports.
 
 No command changes. Next: the user decides whether to mark TASK-001 and this plan
 `Done`.
+
+### 2026-12-31 17:47 MST — Marked Done
+
+**Prompt:**
+
+> yes, mark them Done and push
+
+On the user's word, set TASK-001 (`ai-docs/tasks/TASK-LOG.md`) and this plan to
+`Done`, and pushed `jhrg/feature-log-verify` to PR #15. Nothing is left.
