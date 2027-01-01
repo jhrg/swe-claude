@@ -1,7 +1,7 @@
 # Task Plan: Add feature lifecycle tracking (`FEAT-###` log) to the template
 
 **Task:** TASK-001
-**Status:** In Progress
+**Status:** Done
 **Created:** 2026-11-08
 
 ## Summary
@@ -262,3 +262,105 @@ Static verification passed:
 
 **Still to do:** the dry run in a scratch project, including the shared-FR and
 no-FR-backing checks. It wasn't run from this session. Nothing is committed yet.
+
+### 2026-12-29 19:38 MST — Dry run passed (hand-simulated); plan In Review
+
+**Prompt:**
+
+> Let's complete the work in @ai-plans/task-feature-log-plan.md
+
+The implementation merged in PR #8. TASK-002 then moved the payload under
+`template/` and replaced `CLAUDE-bes.md` with `examples/bes/`, and TASK-003 renamed
+"Feature proposals" to "Issue tracker" and added the `GitHub:` field. This run
+checked the commands as they stand now.
+
+The `claude` CLI isn't installed in this environment, so the dry run was
+simulated. It installed into `/tmp/swe-feat-test` with
+`link-swe-claude.sh -p cpp -p cmake`, set Issue tracker to `none`, and carried out
+each command's steps as written. This tests the command logic and the hand-offs
+between commands, but not how a model actually interprets them.
+
+Results, all as intended:
+- **Install:** `ai-docs/features/FEATURE-LOG.md` arrives with only `FEAT-EXAMPLE`.
+- **No FR backing:** `/new-feature` stops at step 4 and offers `/new-requirement`.
+  `/plan-feature` stops at step 1 and offers `/new-feature`, and if the user insists
+  it stops at step 3 and offers `/new-requirement`. No entry is logged.
+- **Main flow:** FR-001 and FR-002, then `FEAT-001` (`Planned`, `Plan: None yet`).
+  `/plan-feature FEAT-001` sets `Plan:` and leaves the status `Planned`. Status
+  history gains one line for each change.
+- **Shared FR:** the plan's order (FEAT-002 added after FEAT-001 is `Done`) can't
+  exercise this check, because FR-001 is already `Implemented` by then. So FEAT-002
+  (citing FR-001, `Planned`) was added before `Done`. `/features FEAT-001 Done` then
+  asks about FR-001, naming FEAT-002, and sets FR-002 directly. After a "yes," both
+  are `Implemented`.
+- **GitHub step:** skipped silently (no `GitHub:` line, `Origin: TBD`).
+- **`/trace` and `/audit-plan`:**
+  - `/trace FEAT-001` finds the plan's `Feature:` line.
+  - `/trace FR-001` lists both features.
+  - FEAT-002 (`Planned`, `Plan: None yet`) is flagged as an orphan.
+  - `/audit-plan` finds every ID, and the entry's `Requirements:` matches the plan's
+    "Requirements traced."
+
+Static checks re-run against the current layout:
+- No `Plan Ready` appears with `FEAT`.
+- The `FEAT` status values are consistent across `FEATURE-LOG.md`, the four
+  commands, and `template/CLAUDE.md`.
+- The `CLAUDE.md`/`CLAUDE-bes.md` diff check no longer applies, because TASK-002
+  removed `CLAUDE-bes.md`.
+
+Plan set to `In Review`. TASK-001 stays `In Progress` until the user marks it
+`Done`, which may follow a real interactive run.
+
+### 2026-12-30 19:40 MST — Interactive run found a gap; added a pre-Done check
+
+**Prompt:**
+
+> yes, add the pre-check to features.md
+
+The user's interactive run in `/tmp/swe-feat-test` didn't complete steps 5 or 7:
+- At step 5, the plan was drafted but never written.
+- At step 7, FEAT-002 was never logged.
+- At step 3, the FRs stayed `Proposed`.
+
+`/features FEAT-001 Done` then behaved correctly for that state. It flagged the
+missing plan and the unconfirmed FRs only after making the change, and the
+command text doesn't ask for that check. The shared-FR rule is still untested
+interactively.
+
+Changes:
+- **`features.md`:** a new step 3 that runs only for `Done`, before anything is
+  written. If `Plan:` is `None yet` or its path is missing, or a cited FR is still
+  `Proposed`, it lists each problem and asks. A no changes nothing; a yes repeats
+  the list in the report. Later steps are renumbered 4–7.
+- **`template/CLAUDE.md`:** one clause in the `FEAT` paragraph. `README.md`'s
+  summary needs no change.
+
+Next: a clean reinstall and an interactive rerun of steps 3–9, with `Approved` FRs,
+the plan file confirmed written, and FEAT-002 confirmed logged before `Done`.
+
+### 2026-12-31 17:46 MST — Interactive rerun passed
+
+**Prompt:**
+
+> I reran it from an existing install and it all passed
+
+The user ran `Claude-outputs/feature-log-test-steps.md` interactively. In the first
+attempt, every step passed except step 8: `/new-feature Scheduled CSV export`
+refused because no FR covered scheduling. That refusal is correct (step 4 of
+`new-feature.md`), so the test steps were wrong. Step 8 now adds FR-003
+("schedule a CSV export"), and FEAT-002 cites FR-001 and FR-003. The user then
+reran from step 8 in the existing install, not a fresh one, and every step passed.
+That run covered the shared-FR question on `Done`, the pre-Done check, the plan
+file being written, and the read-only reports.
+
+No command changes. Next: the user decides whether to mark TASK-001 and this plan
+`Done`.
+
+### 2026-12-31 17:47 MST — Marked Done
+
+**Prompt:**
+
+> yes, mark them Done and push
+
+On the user's word, set TASK-001 (`ai-docs/tasks/TASK-LOG.md`) and this plan to
+`Done`, and pushed `jhrg/feature-log-verify` to PR #15. Nothing is left.

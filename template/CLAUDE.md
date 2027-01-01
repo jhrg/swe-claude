@@ -75,8 +75,9 @@ for an existing note on the area before investigating it again.
   tracks its status: `Planned` → `In Progress` → `Done`, or `Won't Do` /
   `Superseded by FEAT-0XX`. Log one with `/new-feature`, only when real
   requirements back it. Change its status only with `/features`, and only `Done`
-  when the user says so. On `Done`, `/features` sets the cited FRs to
-  `Implemented`; that's the normal way an FR becomes `Implemented`. A feature's
+  when the user says so. Before `Done`, `/features` asks first if the feature has
+  no plan or cites an FR that's still `Proposed`. On `Done`, it sets the cited FRs
+  to `Implemented`; that's the normal way an FR becomes `Implemented`. A feature's
   status is its lifecycle; the plan's own `Status` describes only the plan document.
 
 ## The core discipline: don't invent
