@@ -337,3 +337,21 @@ Changes:
 
 Next: a clean reinstall and an interactive rerun of steps 3–9, with `Approved` FRs,
 the plan file confirmed written, and FEAT-002 confirmed logged before `Done`.
+
+### 2026-12-31 17:46 MST — Interactive rerun passed
+
+**Prompt:**
+
+> I reran it from an existing install and it all passed
+
+The user ran `Claude-outputs/feature-log-test-steps.md` interactively. In the first
+attempt, every step passed except step 8: `/new-feature Scheduled CSV export`
+refused because no FR covered scheduling. That refusal is correct (step 4 of
+`new-feature.md`), so the test steps were wrong. Step 8 now adds FR-003
+("schedule a CSV export"), and FEAT-002 cites FR-001 and FR-003. The user then
+reran from step 8 in the existing install, not a fresh one, and every step passed.
+That run covered the shared-FR question on `Done`, the pre-Done check, the plan
+file being written, and the read-only reports.
+
+No command changes. Next: the user decides whether to mark TASK-001 and this plan
+`Done`.

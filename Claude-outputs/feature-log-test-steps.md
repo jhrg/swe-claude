@@ -11,6 +11,10 @@ guard against them:
 - The plan was drafted but never written to `ai-plans/`.
 - FEAT-002 was never logged, so the shared-FR question couldn't come up.
 
+The second run (2026-12-31) passed every step except step 8. In that run,
+`/new-feature` correctly refused "Scheduled CSV export" because no requirement
+covered scheduling. Step 8 now adds FR-003 first.
+
 ## 0. Fresh install
 
 Start clean each time. Everything except the commands, agents, and `CLAUDE.md` is
@@ -107,12 +111,20 @@ sed -n '/^## FEAT-001/,/^---/p' ai-docs/features/FEATURE-LOG.md | grep -E 'Statu
 
 ## 8. Log a second feature that shares FR-001
 
-**This must happen before step 9.** Run `/new-feature Scheduled CSV export` and cite
-**only FR-001**. Leave it `Planned`.
+**This must happen before step 9.**
+
+1. Run `/new-requirement FR`: "The user can schedule a CSV export to run at a set
+   time." Say `Approved`. It should be FR-003.
+2. Run `/new-feature Scheduled CSV export` and cite **FR-001 and FR-003 only**, not
+   FR-002. Leave it `Planned`.
+
+Without FR-003, `/new-feature` should refuse, because nothing backs the scheduling
+part. That refusal is correct (run of 2026-12-31).
 
 ```bash
+grep -n '^| FR-003' ai-docs/requirements/functional-requirements.md   # Approved
 sed -n '/^## FEAT-002/,/^---/p' ai-docs/features/FEATURE-LOG.md
-# exists; Requirements: FR-001; Status: Planned
+# exists; Requirements: FR-001, FR-003; Status: Planned
 ```
 
 Don't go on until FEAT-002 shows up in the file.
@@ -129,7 +141,8 @@ What should happen:
   skipped.
 
 ```bash
-grep -n '^| FR-00' ai-docs/requirements/functional-requirements.md   # both Implemented
+grep -n '^| FR-00' ai-docs/requirements/functional-requirements.md
+# FR-001 and FR-002 Implemented; FR-003 still Approved (only FEAT-002 cites it)
 sed -n '/^## FEAT-001/,/^---/p' ai-docs/features/FEATURE-LOG.md | grep -E 'Status|→'
 # Status: Done; a history line "In Progress → Done"
 ```
@@ -140,7 +153,7 @@ sed -n '/^## FEAT-001/,/^---/p' ai-docs/features/FEATURE-LOG.md | grep -E 'Statu
 |---|---|
 | `/trace FEAT-001` | its FRs, its `Plan:`, and the plan's `Feature:` line |
 | `/trace FR-001` | both FEAT-001 (Done) and FEAT-002 (Planned) |
-| `/trace FEAT-002` | flagged: `Planned` with `Plan: None yet` |
+| `/trace FEAT-002` | flagged: `Planned` with `Plan: None yet`; cites FR-001 and FR-003 |
 | `/audit-plan ai-plans/<plan>.md` | every ID exists; FEAT-001's `Requirements:` matches "Requirements traced"; `Plan:` points to this plan |
 | `/features` | board: FEAT-002 under Planned (flagged as having no plan), FEAT-001 under Done |
 
