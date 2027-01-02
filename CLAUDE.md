@@ -20,6 +20,7 @@ installed into *other* repos. This file is about maintaining that template. The
 | `scripts/link-swe-claude.sh` | Installs into a target: links `CLAUDE.md`, `.claude/commands`, `.claude/agents`; copies `settings.json`, rules, `ai-docs`, `ai-plans` |
 | `ai-docs/`, `ai-plans/` | **This repo's own** requirements, TASK/BUG/FEAT logs, and plans. Never shipped. |
 | `.claude/` | Symlinks into `template/.claude/` (commands, agents, settings), so the commands under development run here |
+| `docs/` | User docs for swe-claude (`HOWTO.md`, linked from `README.md`). Never shipped. |
 | `Claude-outputs/` | Scratch reports and audits. Never shipped. |
 
 `ai-plans/_template-*.md` are symlinks to `template/ai-plans/`, so the commands find

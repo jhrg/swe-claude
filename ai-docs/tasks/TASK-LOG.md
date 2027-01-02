@@ -118,6 +118,31 @@ moving the source of truth out of the repo.
 
 ---
 
+## TASK-004 — Rewrite README and add a HowTo for day-to-day use
+
+**Category:** Documentation
+**Status:** Plan Ready
+**Created:** 2026-12-31
+**Related requirements/constraints:** None found — this repo's requirement docs are
+template placeholders; the work documents the template itself
+**Plan:** `ai-plans/task-readme-howto-plan.md`
+
+**Scope:** Rewrite `README.md` to say what swe-claude is, where it came from, and
+how to set up an existing or a new repo to use it. Add `docs/HOWTO.md`, describing
+how to use the template to develop software (requirements, features, bugs, tasks,
+deep dives, tracing, GitHub linking, branch and work-log discipline), and link it
+from `README.md`. Add `docs/` to the layout table in the root `CLAUDE.md`.
+Also correct three inaccuracies in `Claude-outputs/gh-project-readme.md` (the
+GitHub Project board's README). Out: any change under `template/`, `platforms/`,
+`examples/`, or `scripts/`.
+
+**Motivation:** The README mixes the setup story with a per-ID-type explanation of
+how the commands behave, and there's no walkthrough of the day-to-day loop. A new
+user needs "what is this and how do I install it" separately from "how do I work
+with it".
+
+---
+
 <!-- Add new tasks via /plan-task, or by hand — keep the section format: metadata
      lines, then Scope / Motivation. Unlike a bug, a task doesn't need a symptom or
      reproduction — it needs a clear boundary of what's included and what isn't,
