@@ -1,7 +1,7 @@
 # Task Plan: Rewrite README and add a HowTo for day-to-day use
 
 **Task:** TASK-004
-**Status:** In Progress
+**Status:** Done
 **Created:** 2026-12-31
 
 ## Summary
@@ -99,3 +99,12 @@ Scope widened to include `Claude-outputs/gh-project-readme.md`. Fixed its three
 inaccuracies: import is described as not yet on in this repo (link added by hand),
 the close offer is limited to linked BUG/FEAT entries with task issues closed by
 hand, and "links it into" became "adds it to". Left: user review, commit, PR.
+
+### 2027-01-01 18:41 MST — Marked Done
+
+**Prompt:**
+
+> mark TASK-004 Done
+
+PR #16 merged. Typo fix in the origin paragraph committed as `0b3034d`. At the
+user's word, TASK-004 and this plan are set to `Done`.

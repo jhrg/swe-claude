@@ -121,7 +121,7 @@ moving the source of truth out of the repo.
 ## TASK-004 — Rewrite README and add a HowTo for day-to-day use
 
 **Category:** Documentation
-**Status:** Plan Ready
+**Status:** Done
 **Created:** 2026-12-31
 **Related requirements/constraints:** None found — this repo's requirement docs are
 template placeholders; the work documents the template itself
