@@ -24,7 +24,7 @@ used by agentic AI systems. It's a companion to
 handles a slightly different problem: conducting a scientific research project
 such that it can be worked in stages with fairly long gaps in time between those
 stages. This involves planning, performing and verifying the research work.
-swe-claude handles this a similar problem, but for software development: *before
+swe-claude handles a similar problem, but for software development: *before
 Claude plans a change, has it read what we agreed the system should do, and does
 the plan say which requirement each step satisfies?*
 
