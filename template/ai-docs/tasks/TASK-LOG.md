@@ -14,6 +14,11 @@ written a plan. Category is one of: Dependency
 Update, Code Cleanup, Test Coverage, Build/Tooling, Documentation (add categories as
 needed).
 
+An entry may carry `GitHub: owner/repo#N` linking it to a GitHub issue (imported with
+`/plan-task #N`, or mirrored out when the task is logged). The log stays the source of
+truth: PRs say `Refs #N`, and the issue is closed only when a terminal status is set
+here and the user agrees.
+
 ---
 
 ## TASK-EXAMPLE — Add unit tests for the legacy `parser/` module
@@ -26,6 +31,7 @@ needed).
 **Related requirements/constraints:** None found — `parser/` predates FR/NFR/UC
 tracking in this repo
 **Plan:** `ai-plans/task-parser-test-coverage-plan.md`
+**GitHub:** OWNER/REPO#63 *(optional — omit the line when the task has no linked issue)*
 
 **Scope:** Every public function in `parser/`, tested against the fixtures already
 in `parser/testdata/`. Does not include refactoring the module itself, even where

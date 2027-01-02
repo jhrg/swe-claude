@@ -162,8 +162,8 @@ and constraints, since every later plan will cite them.
 - **Checks only report.** `/trace`, `/audit-plan`, and the `requirements-reviewer`
   agent never edit. A check that quietly fixes the docs is how they drift from what
   was agreed.
-- **The repo's logs are the source of truth.** GitHub Issues can be linked to bug
-  and feature entries, but status flows from the log to the issue, never back.
+- **The repo's logs are the source of truth.** GitHub Issues can be linked to bug,
+  feature, and task entries, but status flows from the log to the issue, never back.
 - **`settings.json` is a starting point,** not a checked schema. Check the
   [Claude Code docs](https://docs.claude.com/en/docs/claude-code/overview) before
   relying on a field.

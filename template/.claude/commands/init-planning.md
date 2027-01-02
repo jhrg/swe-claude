@@ -46,13 +46,13 @@ folded into an existing codebase.
      `.claude/rules/project.md`, so `/new-feature` knows what an `Origin:` value
      looks like. If the answer is "nowhere", record `none`; `Origin:` will usually
      be `TBD`.)
-     - **If GitHub:** ask which new entries `/fix-bug` and `/new-feature` should
-       *offer* to copy out as GitHub issues: `BUG, FEAT` (default), only one, or
-       `none` (import issues only, never create them). Each copy is still confirmed
+     - **If GitHub:** ask which new entries `/fix-bug`, `/new-feature`, and
+       `/plan-task` should *offer* to copy out as GitHub issues: `BUG, FEAT, TASK`
+       (default), any subset, or `none` (import issues only, never create them). Each copy is still confirmed
        when it happens. If `gh auth status` succeeds, check the repo exists with
        `gh repo view OWNER/REPO`. If `gh` is missing or not logged in, record what
        the user said and note in the report that `gh` needs setting up. Record it as
-       `github OWNER/REPO, mirror: BUG, FEAT`.
+       `github OWNER/REPO, mirror: BUG, FEAT, TASK`.
      - **Another tracker:** record its name and link shape. The commands only use
        it for `Origin:` and never call it.
 

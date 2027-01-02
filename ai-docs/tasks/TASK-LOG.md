@@ -143,6 +143,31 @@ with it".
 
 ---
 
+## TASK-005 — Link TASK entries to GitHub issues, as BUG and FEAT are
+
+**Category:** Other — template tooling
+**Status:** Plan Ready
+**Created:** 2027-01-01
+**Related requirements/constraints:** None found — this repo's requirement docs are
+template placeholders. Reverses TASK-003's exclusion of TASK entries.
+**Plan:** `ai-plans/task-github-tasks-plan.md`
+**GitHub:** jhrg/swe-claude#14 *(added by hand; import isn't on in this repo)*
+
+**Scope:** `/plan-task #N` imports a GitHub issue into a new `TASK` entry; new tasks
+can be mirrored out as `[TASK-###]` issues when the mirror list includes `TASK`; a
+`GitHub:` field on `TASK` entries; the close offer at `Done` / `Won't Do` /
+`Superseded by …`. `/init-planning`'s default mirror list becomes `BUG, FEAT, TASK`.
+Touches `plan-task.md`, `init-planning.md`, `template/CLAUDE.md`,
+`template/project.md`, the TASK-LOG blank, `README.md`, `docs/HOWTO.md`, and
+`Claude-outputs/gh-project-readme.md`. Out: a `/tasks` board or status command,
+`settings.json`, `examples/bes/project.md`, two-way sync.
+
+**Motivation:** Issue #14. Teams that plan in GitHub Issues and Projects see bugs and
+features linked to the repo logs but not maintenance work, so tasks have to be
+matched by hand.
+
+---
+
 <!-- Add new tasks via /plan-task, or by hand — keep the section format: metadata
      lines, then Scope / Motivation. Unlike a bug, a task doesn't need a symptom or
      reproduction — it needs a clear boundary of what's included and what isn't,

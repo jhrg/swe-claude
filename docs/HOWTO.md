@@ -165,7 +165,8 @@ Use a task for work that isn't new capability and isn't fixing a bug: upgrading
 dependencies, removing stale `#ifdef`s, adding tests to old code, build changes,
 docs, et cetera.
 
-1. **Log and plan it.** `/plan-task "remove the HAVE_OLD_LIBXML2 branches"`. Claude
+1. **Log and plan it.** `/plan-task "remove the HAVE_OLD_LIBXML2 branches"` (or
+   `/plan-task #63` to import a GitHub issue). Claude
    asks for a title, a category, what's in scope, what's explicitly out, and why now.
    It pins the scope down before assigning a `TASK-###`, because tasks usually fail by
    missing a few instances, not by breaking the build. It looks for related
@@ -174,8 +175,11 @@ docs, et cetera.
    plan says how completeness is checked, such as a `grep` count before and after.
    The entry is now `Plan Ready`.
 3. **Do it.** Set the entry to `In Progress` (edit the log, or ask Claude to),
-   then ask Claude to carry out the plan. The PR says `Refs TASK-004`.
-4. **Finish.** Once it's merged and checked, set the entry to `Done`.
+   then ask Claude to carry out the plan. The PR says `Refs TASK-004`, and
+   `Refs #63` if there's a linked issue.
+4. **Finish.** Once it's merged and checked, set the entry to `Done`. If the task is
+   linked to an issue, ask Claude to set it, or run `/plan-task TASK-004` after
+   editing the log yourself, and Claude offers to close the issue.
 
 `/plan-task TASK-004` resumes an existing task.
 
@@ -199,20 +203,19 @@ only reports.
 
 ## GitHub issues (optional)
 
-If `project.md` has `Issue tracker: github OWNER/REPO, mirror: BUG, FEAT`:
+If `project.md` has `Issue tracker: github OWNER/REPO, mirror: BUG, FEAT, TASK`:
 
-- `/fix-bug #N` and `/new-feature #N` import an issue into a new entry, which
-  records `GitHub: OWNER/REPO#N`.
-- When you log a bug or feature that didn't come from an issue, Claude offers to
-  create one titled `[BUG-012] …` or `[FEAT-007] …`. The mirror list controls which
-  types it offers for.
+- `/fix-bug #N`, `/new-feature #N`, and `/plan-task #N` import an issue into a new
+  entry, which records `GitHub: OWNER/REPO#N`.
+- When you log a bug, feature, or task that didn't come from an issue, Claude offers
+  to create one titled `[BUG-012] …`, `[FEAT-007] …`, or `[TASK-004] …`. The mirror
+  list controls which types it offers for.
 - When a linked entry reaches a final status (`Fixed`, `Done`, `Won't Do`, …),
   Claude offers to close the issue with a comment.
 
 The log in the repo is the source of truth. Status goes from the log to the issue,
 never back; closing an issue doesn't change the log. Claude shows every comment,
-issue, or close before it runs it, and asks each time. `TASK` entries aren't linked
-to issues. 
+issue, or close before it runs it, and asks each time.
 
 This optional feature needs the `gh` CLI, logged in; without it, Claude skips
 the GitHub step and says so.
@@ -227,7 +230,7 @@ the GitHub step and says so.
 | `/plan-feature <FEAT-###>` | Write a feature plan that cites requirement IDs |
 | `/features [FEAT-### <status>]` | Show the feature board, or change a feature's status |
 | `/fix-bug <description, BUG-###, or #N>` | Log a bug, find the root cause, plan the fix |
-| `/plan-task <description or TASK-###>` | Log a maintenance task and plan it |
+| `/plan-task <description, TASK-###, or #N>` | Log a maintenance task and plan it |
 | `/deep-dive <area or question>` | Investigate code read-only and save the findings |
 | `/trace <ID>` | Find every reference to an ID |
 | `/audit-plan <plan file>` | Check a plan's citations |
