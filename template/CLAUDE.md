@@ -138,10 +138,9 @@ Optional. It applies only when "Issue tracker" in `.claude/rules/project.md` is
 `project.md` with a "Feature proposals" field naming GitHub Issues in `OWNER/REPO`
 counts as `github OWNER/REPO, mirror: none`; suggest renaming it to "Issue tracker".
 
-- **The log is the source of truth.** A `BUG` or `FEAT` entry may carry
+- **The log is the source of truth.** A `BUG`, `FEAT`, or `TASK` entry may carry
   `GitHub: owner/repo#N`. Status flows one way, from the log to the issue: never
-  read an issue's state back into the log, and never reopen an issue. `TASK` entries
-  aren't linked.
+  read an issue's state back into the log, and never reopen an issue.
 - **Reads are free; every write is confirmed.** `gh auth status` and
   `gh issue view` need no ask. Before `gh issue create`, `comment`, or `close`, show
   the exact title, body, or comment and get a yes, each time. Never edit an issue's
@@ -152,13 +151,13 @@ counts as `github OWNER/REPO, mirror: none`; suggest renaming it to "Issue track
   say so in one line, and finish the rest. Never stop halfway through a log change.
 - **Close offer.** When a linked entry reaches a terminal status (`Fixed`,
   `Won't Fix`, `Duplicate of …`, `Done`, `Won't Do`, `Superseded by …`), whether you
-  just set it at the user's word or `/fix-bug` / `/features` finds it set: check the
+  just set it at the user's word or `/fix-bug` / `/features` / `/plan-task` finds it set: check the
   issue with `gh issue view N -R owner/repo --json state`. If it's open, offer to
   close it with a comment like `BUG-007 is now Fixed, see ai-docs/bugs/BUG-LOG.md`,
   using `--reason completed` for `Fixed` / `Done` and `--reason "not planned"` for the
   rest.
 - **PRs reference, never close.** A PR for a linked item says `Refs BUG-007` (or
-  `Refs FEAT-012`) and `Refs #N`, or `Refs owner/repo#N` when the issue is in another
+  `Refs FEAT-012`, `Refs TASK-004`) and `Refs #N`, or `Refs owner/repo#N` when the issue is in another
   repo. Never `Fixes`, `Closes`, or `Resolves`: merging isn't verification, and only
   the user sets `Fixed` or `Done`.
 
@@ -173,7 +172,7 @@ counts as `github OWNER/REPO, mirror: none`; suggest renaming it to "Issue track
 | `/fix-bug <description, BUG-###, or #N>` | Logs a bug (or resumes one, or imports a GitHub issue), investigates root cause read-only, drafts a bugfix plan |
 | `/deep-dive <area or question>` | Read-only investigation of existing code; checks it against the requirement docs and saves findings |
 | `/new-requirement` | Interviews you to add a new FR / NFR / UC / IC entry with the next sequential ID |
-| `/plan-task <description or TASK-###>` | Logs a maintenance/engineering task (or resumes one) and drafts a plan for it |
+| `/plan-task <description, TASK-###, or #N>` | Logs a maintenance/engineering task (or resumes one, or imports a GitHub issue) and drafts a plan for it |
 | `/trace <ID>` | Reports everywhere an ID is referenced — docs, plans, code — and flags orphaned requirements |
 | `/audit-plan <plan file>` | Checks a plan's ID citations against the requirement docs; reports gaps and coverage, changes nothing |
 
